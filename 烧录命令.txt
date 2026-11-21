@@ -1,0 +1,44 @@
+﻿NX 上通过飞控 bootloader 的 USB 虚拟串口烧录接收机状态机应用
+
+1. 在 Windows PowerShell 复制固件和上传器到 NX：
+   ssh nvidia@192.168.31.253 "mkdir -p ~/Sage-Firmware-Upload"
+   cd "C:\Users\68311\Desktop\上位机烧录集合\Sage-Firmware-Upload"
+   scp .\px_uploader.py .\receiver_state_sync_legacy.px4 nvidia@192.168.31.253:~/Sage-Firmware-Upload/
+
+2. 在 Windows PowerShell 登录 NX：
+   ssh nvidia@192.168.31.253
+   cd ~/Sage-Firmware-Upload
+
+3. 列出当前 USB 串口：
+   ls -l /dev/ttyACM* /dev/serial/by-id/* 2>/dev/null
+===============================================
+   若已看到飞控 bootloader 的设备，记下设备号，跳到第 6 步。
+================================================
+
+4. 若还未看到设备，在当前 NX 终端监测新设备：
+   udevadm monitor --udev --subsystem-match=tty --property
+   保持这条命令运行。在 Windows QGC 的 MAVLink 控制台执行：
+   reboot -b
+   在 NX 监测输出中记下 DEVNAME=/dev/ttyACM...，然后按 Ctrl+C 结束监测。
+
+5. 在 NX 再查一次：
+   ls -l /dev/ttyACM* /dev/serial/by-id/* 2>/dev/null
+   如果有多个 ttyACM，逐个查询，例如：
+   udevadm info -q property -n /dev/ttyACM0 | grep -E '^(ID_VENDOR|ID_MODEL|ID_SERIAL)='
+   若仍无 ttyACM，执行以下两条并停止烧录：
+   lsusb
+   sudo dmesg | tail -n 40
+
+================================================================
+6. 把 /dev/ttyACM0 换成第 3 或第 5 步查到的实际设备号，在 NX 执行：
+   python3 px_uploader.py --no-reboot --port /dev/ttyACM0 ./receiver_state_sync_legacy.px4
+=====================================================================
+
+
+7. 等待 Found board id: 1010、Erase、Program、Verify、Rebooting 依次完成。
+
+若这架飞控实际使用 Windows COM16 上的新版 UART1 bootloader，则在 Windows PowerShell 执行：
+   cd "C:\Users\68311\Desktop\上位机烧录集合\Sage-Firmware-Upload"
+   py -3 .\px_uploader.py --serial --port COM16 --baud-bootloader 115200 --baud-flightstack 921600 .\receiver_state_sync_legacy.px4
+
+更换应用固件：将新的 SAGE .px4 文件放入本文件夹，把 scp 和烧录命令中的 receiver_state_sync_legacy.px4 替换为新文件名；使用 NX 时先重新复制到 ~/Sage-Firmware-Upload/。

@@ -4,7 +4,9 @@
 
 [烧录命令.txt](烧录命令.txt) 是桌面 `历史记录/说明更新前_20261020/烧录命令.txt` 的逐字节副本，也是唯一烧录命令基准。本页按接口展开原件的步骤。NX 地址、串口和固件文件名按实机与交付包替换。
 
-## 一、NX USB
+需要通过上位机烧录的那台 SAGE，请走第一节。Windows 用于传文件和登录 NX，飞控 USB 接在 NX 上，上传器也在 NX 上运行。第二节适用于确认使用新版 UART1 bootloader 且已接到 Windows 串口的 SAGE。
+
+## 一、NX USB（通过上位机烧录）
 
 1. 在 Windows PowerShell 中进入存放 `px_uploader.py` 和固件的目录，复制文件并登录 NX。
 
@@ -14,7 +16,7 @@
    ssh nvidia@192.168.31.253
    ```
 
-2. 在 NX 进入烧录目录。首次使用，在运行上传器的 Python 3 环境中安装 PySerial。然后查看 USB 串口。
+2. 确认飞控 USB 已接到 NX，在 NX 进入烧录目录。首次使用，在运行上传器的 Python 3 环境中安装 PySerial。然后查看 USB 串口。
 
    ```bash
    cd ~/Sage-Firmware-Upload

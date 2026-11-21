@@ -117,4 +117,4 @@ py -3 .\px_uploader.py --serial --port COM16 --baud-bootloader 115200 --baud-fli
 Get-FileHash -LiteralPath '.\烧录命令.txt' -Algorithm SHA256
 ```
 
-预期值为 `599874bfea36b8e667d4e2fd05d204a0cc015d33c3f0edfaf42bf081c4e34344`。`px_uploader.py` 保留桌面 SAGE 烧录包中的源码及 PX4 许可证。2026-10-20 的原件可在[历史记录](历史记录/说明更新前_20261020/烧录命令.txt)查看。
+预期值为 `5676141ccbcbf5b0b9287c5d6373aa8bcf8f8d9c68660471b2e98db788bcb397`。`px_uploader.py` 保留桌面 SAGE 烧录包中的源码及 PX4 许可证。2026-10-20 的原件可在[历史记录](历史记录/说明更新前_20261020/烧录命令.txt)查看。

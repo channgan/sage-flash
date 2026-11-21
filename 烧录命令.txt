@@ -1,6 +1,6 @@
 ﻿SAGE 应用固件烧录
 
-固件：fft_apt_sage_default.px4
+固件：apt_sage_default.px4
 Windows 需已安装 Python 3（含 py 启动器和 pip）；以下依赖安装步骤首次使用时执行。
 默认由脚本请求进入 bootloader。飞控须未解锁，当前接口能与应用通信，串口未被其他程序占用。
 
@@ -9,7 +9,7 @@ Windows 需已安装 Python 3（含 py 启动器和 pip）；以下依赖安装�
 1. Windows PowerShell：复制文件并登录 NX。
    cd "C:\Users\68311\Desktop\上位机烧录集合\Sage-Firmware-Upload"
    ssh nvidia@192.168.31.253 "mkdir -p ~/Sage-Firmware-Upload"
-   scp .\px_uploader.py .\fft_apt_sage_default.px4 nvidia@192.168.31.253:~/Sage-Firmware-Upload/
+   scp .\px_uploader.py .\apt_sage_default.px4 nvidia@192.168.31.253:~/Sage-Firmware-Upload/
    ssh nvidia@192.168.31.253
 
 2. NX：进入目录，首次使用安装依赖，再确认飞控端口。
@@ -22,7 +22,7 @@ Windows 需已安装 Python 3（含 py 启动器和 pip）；以下依赖安装�
 3. 烧录，/dev/ttyACM0 换为实际端口。
 
 =======================================================================
-   .venv/bin/python px_uploader.py --port /dev/ttyACM0 ./fft_apt_sage_default.px4
+   .venv/bin/python px_uploader.py --port /dev/ttyACM0 ./apt_sage_default.px4
 =======================================================================
 
 二、Windows UART1
@@ -56,7 +56,7 @@ UART1（PB6/PB7）bootloader 波特率为 115200；双监听旧 USART6（PG14/PG
    NX USB：
 
 =====================================================================================
-   .venv/bin/python px_uploader.py --no-reboot --port /dev/ttyACM0 ./fft_apt_sage_default.px4
+   .venv/bin/python px_uploader.py --no-reboot --port /dev/ttyACM0 ./apt_sage_default.px4
 =====================================================================================
 
    Windows UART1：

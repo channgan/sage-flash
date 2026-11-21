@@ -1,0 +1,19 @@
+#!/bin/sh
+#
+# board specific sensors init
+#------------------------------------------------------------------------------
+board_adc start
+
+# Internal Sensors (SPI6)
+icm42688p -s -b 6 -R 14 start
+ms5611 -s -b 6 start
+bmp581 -s -b 6 start
+
+# External Sensors (SPI1)
+adis16470 -s -b 1 -R 6 start
+rm3100 -s -b 1 -R 2 start
+icm42688p -s -b 1 -R 6 start
+
+# External Sensors (SPI4)
+iim42652 -s -b 4 -R 6 start
+bmp581 -s -b 4 start

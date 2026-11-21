@@ -1,27 +1,76 @@
-# SAGE 上位机烧录工具
+# SAGE 应用固件烧录
 
-使用现有 PX4 串口上传器，经 NX 的 USB 虚拟串口或 Windows 的 UART1 烧录匹配的 SAGE 应用固件。
+使用 `px_uploader.py` 烧录板 ID 为 `1010` 的 SAGE 应用固件。准备对应交付包里的 `.px4` 文件。下文沿用原件中的示例文件名 `receiver_state_sync_legacy.px4`。
 
-## 固定操作基准
+[烧录命令.txt](烧录命令.txt) 是桌面 `历史记录/说明更新前_20261020/烧录命令.txt` 的逐字节副本，也是唯一烧录命令基准。本页按接口展开原件的步骤。NX 地址、串口和固件文件名按实机与交付包替换。
 
-[烧录命令.txt](烧录命令.txt) 来自桌面烧录包的 `历史记录/说明更新前_20261020/烧录命令.txt`，按原字节保存，是本目录唯一的烧录命令基准。新版本号、固件文件名、实机端口和配套说明写入各自的版本交付记录。实际执行时，按原文提示替换示例值。
+## 一、NX USB
 
-| 接口 | 原文规定的流程 |
-| --- | --- |
-| NX USB | 先确认飞控 bootloader 对应的 USB 串口，再用原文第 6 步的 `--no-reboot` 命令。需要手动进入 bootloader 时按原文第 4 步操作。 |
-| Windows UART1 | 实机使用新版 UART1 bootloader 时，采用原文末尾的 Windows 命令。示例端口为 `COM16`，bootloader 为 `115200`，应用端为 `921600`。 |
+1. 在 Windows PowerShell 中进入存放 `px_uploader.py` 和固件的目录，复制文件并登录 NX。
 
-原文 SHA-256 为 `9320003461c04d93a8376888bf375a3136124e23addc4fb0d5eeec9c1356844c`。在 PowerShell 中可用下列命令检查副本。
+   ```powershell
+   ssh nvidia@192.168.31.253 "mkdir -p ~/Sage-Firmware-Upload"
+   scp .\px_uploader.py .\receiver_state_sync_legacy.px4 nvidia@192.168.31.253:~/Sage-Firmware-Upload/
+   ssh nvidia@192.168.31.253
+   ```
+
+2. 在 NX 进入烧录目录。首次使用，在运行上传器的 Python 3 环境中安装 PySerial。然后查看 USB 串口。
+
+   ```bash
+   cd ~/Sage-Firmware-Upload
+   python3 -m pip install pyserial
+   ls -l /dev/ttyACM* /dev/serial/by-id/* 2>/dev/null
+   ```
+
+3. 已确认飞控 bootloader 对应的设备时，直接进入第 4 步。还未看到设备时，先在 NX 监测新串口。
+
+   ```bash
+   udevadm monitor --udev --subsystem-match=tty --property
+   ```
+
+   保持监测运行，在 Windows QGC 的 MAVLink 控制台执行 `reboot -b`。记下 NX 输出中的 `DEVNAME=/dev/ttyACM…`，按 Ctrl+C 结束监测，再执行第 2 步的串口查询。出现多个设备时，用下面的命令核对厂商、型号和序列号，并替换为实际候选端口。
+
+   ```bash
+   udevadm info -q property -n /dev/ttyACM0 | grep -E '^(ID_VENDOR|ID_MODEL|ID_SERIAL)='
+   ```
+
+   仍未出现 `ttyACM` 时，执行 `lsusb` 和 `sudo dmesg | tail -n 40` 检查设备，然后停止本次烧录。
+
+4. 将 `/dev/ttyACM0` 换成已确认的端口，在 NX 执行。这里的 `--no-reboot` 让上传器等待已经进入 bootloader 的飞控。
+
+   ```bash
+   python3 px_uploader.py --no-reboot --port /dev/ttyACM0 ./receiver_state_sync_legacy.px4
+   ```
+
+## 二、Windows UART1
+
+飞控使用新版 UART1 bootloader 时，在烧录目录打开 PowerShell。首次使用，在 Python 3 环境中安装依赖，并查询实际 COM 口。
+
+```powershell
+py -3 -m pip install -r .\requirements.txt
+py -3 -m serial.tools.list_ports -v
+```
+
+关闭占用该端口的程序，确认飞控未解锁，将 `COM16` 换成实际端口。原件的 UART1 bootloader 波特率为 `115200`，应用端波特率为 `921600`。
+
+```powershell
+py -3 .\px_uploader.py --serial --port COM16 --baud-bootloader 115200 --baud-flightstack 921600 .\receiver_state_sync_legacy.px4
+```
+
+## 三、完成标志
+
+确认输出为 `Found board id: 1010`，并依次完成 `Erase`、`Program`、`Verify` 和 `Rebooting`。
+
+## 四、更换固件
+
+把新的 SAGE 应用 `.px4` 放到烧录目录，替换复制和烧录命令里的示例文件名。使用 NX 时，重新复制对应的固件文件。bootloader `.bin` 和参数文件按各自的版本交付说明处理。
+
+## 基准校验
+
+在 PowerShell 查看固定原件的 SHA-256。
 
 ```powershell
 Get-FileHash -LiteralPath '.\烧录命令.txt' -Algorithm SHA256
 ```
 
-## 使用
-
-1. 在实际运行上传器的一侧安装 Python 3 和 PySerial。Windows 用 `py -3 -m pip install -r requirements.txt`，NX 用 `python3 -m pip install -r requirements.txt`。使用虚拟环境时，用虚拟环境里的 Python 安装并运行上传器。
-2. 从对应版本的固件交付包拿到匹配的 SAGE 应用 `.px4`。原文中的 `receiver_state_sync_legacy.px4` 是原始示例，本目录只提供工具和说明。
-3. 打开[烧录命令.txt](烧录命令.txt)，以实际工作目录、NX 地址、串口和交付固件文件名执行对应流程。使用 NX 时，将上传器和应用固件复制到同一烧录目录。
-4. 按原文检查板 ID `1010`，等待写入和校验完成。应用固件的流程用于 `.px4`；bootloader `.bin` 有自己的交付流程。
-
-`px_uploader.py` 是桌面 SAGE 烧录包中的上传器，保留文件头的 PX4 许可证。固件镜像、参数文件和版本交付记录由对应交付包管理。
+预期值为 `9320003461c04d93a8376888bf375a3136124e23addc4fb0d5eeec9c1356844c`。`px_uploader.py` 保留桌面 SAGE 烧录包中的源码及 PX4 许可证。

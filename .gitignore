@@ -1,3 +1,14 @@
+*.exe
+*.dll
+*.pdb
+*.zip
+settings.ini
+**/release/
+**/bin/
+**/obj/
+**/tests/capture-*.png
+*.pyc
+
 /sessions/
 __pycache__/
 *.px4

@@ -107,7 +107,7 @@ py -3 .\px_uploader.py --serial --port COM16 --baud-bootloader 115200 --baud-fli
 
 ## 参数管理副本
 
-[SAGE参数与固件管理/](SAGE参数与固件管理/) 是 [FlightConfig 的 SAGE 快照](../FlightConfig/snapshots/cy-sage-1.17/) 的副本，保留生成器、清单和板级配置的原目录结构。上游维护入口仍在 [FlightConfig](../FlightConfig/)。每次换用新的维护配套时，使用目标固件对应的快照或清单。实机导出和核对报告存放在本地 `sessions/`。
+[SAGE参数与固件管理/](SAGE参数与固件管理/) 是 [FlightConfig 的 SAGE 快照](https://github.com/channgan/flight-config/tree/main/snapshots/cy-sage-1.17) 的副本，保留生成器、清单和板级配置的原目录结构。上游维护入口仍在 [FlightConfig](https://github.com/channgan/flight-config)。每次换用新的维护配套时，使用目标固件对应的快照或清单。实机导出和核对报告存放在本地 `sessions/`。
 
 ## 基准校验
 

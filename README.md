@@ -1,7 +1,7 @@
 # SAGE 固件与上位机烧录
 
-当前主固件：**SAGE-20261202-125234-gfacf2974e2**，Board ID **1010**。
-当前完整参数对应 **23002：UART7 SBUS + UART8／TEL3 MAVLink57600**。UART1／TEL1 QGC921600（MAV_0）及UART6／TEL2 DDS921600保持；数传使用MAV_1。23001/23003不导入本目录23002参数。
+当前主固件：**SAGE-20261202-163922-gb235ee611e**，Board ID **1010**。
+当前完整参数对应 **23002：UART7 SBUS + UART8／TEL3 MAVLink57600**。UART1／TEL1 QGC921600（MAV_0）及UART6／TEL2 DDS921600保持；数传使用MAV_1。23001不导入本目录23002参数；23003已退役，新固件不再包含该机架。
 
 ## 获取与更新
 
@@ -16,7 +16,7 @@ cd sage-flash
 git pull --ff-only
 ```
 
-独立仓库无需初始化子模块。若使用small-tools中的Sage-Firmware-Upload子模块，在small-tools根目录运行`git pull --ff-only`及`git submodule update --init --recursive`。
+独立仓库无需初始化子模块。若使用small-tools中的sage-flash子模块，在small-tools根目录运行`git pull --ff-only`、`git submodule sync --recursive`及`git submodule update --init --recursive`。
 
 ## 烧录
 

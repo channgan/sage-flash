@@ -479,8 +479,6 @@ def communication_text(manifest, metadata, manifest_path=DEFAULT_MANIFEST):
     for name in sorted(manifest.get("communication_defaults", [])):
         text += f"param set-default {name} {value_text(values[name], metadata[name]['type'])}\n"
     text += ("\n# Dedicated telemetry wiring; keep other airframes on the shared policy.\n"
-             "if param compare SYS_AUTOSTART 23003\nthen\n"
-             "\t. ${R}etc/init.d/rc.sage_tel8\nfi\n"
              "if param compare SYS_AUTOSTART 23002\nthen\n"
              "\t. ${R}etc/init.d/rc.sage_tel8_23002\nfi\n")
     return text

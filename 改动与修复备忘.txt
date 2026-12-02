@@ -1,6 +1,4 @@
 一、所作改动
-23002改为UART7 PF6 SBUS；UART8 PE0/PE1启用MAVLink Normal 57600。RC_CRSF_PRT_CFG=0、RC_PORT_CONFIG=0、RC_SBUS_PRT_CFG=300；MAV_1_CONFIG=103、MODE/RATE/FLOW_CTRL/FORWARD=0、RADIO_CTL=1、SER_TEL3_BAUD=57600。rc.sage_sbus加载接收端口，rc.sage_tel8_23002在公共默认之后、串口启动之前加载数传默认，全部set-default。
-完整维护900→906：2项变化、6项新增、898项保持。机架仍23002。23001/23003清单与原默认保持，23003仍115200。UART1 QGC和UART6 DDS921600、EXT2同步9600、此前本地UTC同步及bootloader保持。
+删除退役23003机架、配置清单和串口启动钩子；仅维护23001/23002。23001及23002的完整参数与内置数值保持，UART1 QGC921600、UART6 DDS921600不变。23002仍为UART7 SBUS、UART8 MAVLink57600。
 二、修复问题
-使23002内置默认与当前确认接线一致，防止仅在外部参数提供端口或被公共MAV_1_CONFIG=0覆盖。更新历史配套，避免重导后恢复UART8 SBUS。
-71项参数测试、目标构建、实际打包默认链、保存值优先和PX4/BIN/HEX一致性验证通过；实机接收、数传、失控和飞行仍待验证。
+去掉重复机型入口，避免与当前23002配套混用。71项参数测试、目标构建、实际参数表及ROMFS验证通过；已确认新固件未打包23003。固件版本更新，业务值不变；尚未实机验证。

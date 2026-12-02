@@ -2,54 +2,31 @@
   "机型": "原型机SBUS固件与参数",
   "机架ID": 23002,
   "board_id": 1010,
-  "构建提交": "facf2974e2a56ae50777566e0b85bd7fbf4335ba",
+  "构建提交": "b235ee611e58b75edeb01e20fcf75eaf179026b8",
   "源码分支": "cy-sage-1.17",
-  "固件版本": "SAGE-20261202-125234-gfacf2974e2",
-  "构建时间": "2026-12-02 12:52:34 UTC+08:00",
-  "改动摘要": "23002:SBUS-U7; MAV-U8-57600; SyncLocalUTC; Ref10s; SYNCC-once",
-  "交付时间": "2026-12-02T12:54:09.061855+08:00",
+  "固件版本": "SAGE-20261202-163922-gb235ee611e",
+  "构建时间": "2026-12-02 16:39:22 UTC+08:00",
+  "改动摘要": "Retire23003; Keep23002:SBUS-U7,MAV-U8-57600; SyncLocalUTC",
+  "交付时间": "2026-12-02T16:40:29.997800+08:00",
   "固件沿用": false,
-  "参数沿用": false,
-  "上一版路径": "/mnt/c/Users/68311/Desktop/飞控固件与参数/原型机SBUS固件与参数/1202-1230",
+  "参数沿用": true,
+  "上一版路径": "/mnt/c/Users/68311/Desktop/飞控固件与参数/原型机SBUS固件与参数/1202-1254",
   "参数数量": 906,
   "验证": {
     "parameter_tests": 71,
-    "px4_bin_hex_equal": true,
+    "metadata_count": 1396,
     "linked_parameter_table_checked": true,
-    "linked_ROMFS_checked": true,
-    "defaults_0_23001_23002_23003_checked": true,
-    "saved_parameters_take_precedence": true,
-    "definitions": 1396,
-    "changed": {
-      "MAV_1_CONFIG": {
-        "previous": 0,
-        "current": 103
-      },
-      "RC_SBUS_PRT_CFG": {
-        "previous": 103,
-        "current": 300
-      }
-    },
-    "added": {
-      "MAV_1_MODE": 0,
-      "MAV_1_RATE": 0,
-      "MAV_1_FLOW_CTRL": 0,
-      "MAV_1_FORWARD": 0,
-      "MAV_1_RADIO_CTL": 1,
-      "SER_TEL3_BAUD": 57600
-    },
-    "unchanged": 898,
-    "hardware": "not tested"
+    "ROMFS_23003_absent": true,
+    "px4_bin_hex_equal": true,
+    "23001_23002_parameters_unchanged": true,
+    "QGC_UART1_DDS_UART6_unchanged": true,
+    "hardware_tested": false
   },
   "文件": {
-    "apt_sage_default.bin": "7b97bf810fb806b446db392f3ea043a8a18e372b8c010a1e41a893b7c284c3aa",
-    "apt_sage_default.px4": "f1e5632abbe1de3b47dc0554729c18ab326abe2033ae46eb6380f569b5ac9458",
-    "apt_sage_default.hex": "2d4c81d06548189b7dd676276afc45a8e1c23b4ba94fdd8149ec79988a700aef"
-  },
-  "参数文件": {
-    "参数/SAGE_defaults.params": "9f64bf6aa51abff9916efaa6489d1f79685ecda8e1826cc24030a3da0fd25e4f",
-    "参数/SAGE_defaults.param": "f0238eb72a2f7ac2ae4d22c27df3bc0d263dfd39d407674bef347690b53e0ab3"
+    "apt_sage_default.bin": "5ec3d49b93d5df24cd731af457a7e487aa4054d08069b931218be0e9b7fbdbf7",
+    "apt_sage_default.px4": "8e3d93e2a6fffb942f0bbba63d495953c4054885d15ba549b3c1f9b90004cc92",
+    "apt_sage_default.hex": "f2679594e915d39300b2de4db83bdc228b7b2cb4b135d167e5e940cba66a5e48"
   },
   "烧录命令SHA256": "715319469fb861b7059dce4fd43a8d16f5005b371be44a33c6f8e26b061d552e",
-  "参数维护快照来源": "apx cy-sage-1.17 facf2974e2; 本次未更新flight-config仓库"
+  "公开仓库": "https://github.com/channgan/sage-flash"
 }

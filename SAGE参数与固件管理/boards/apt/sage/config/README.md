@@ -302,7 +302,7 @@ python3 Tools/tests/test_sage_params.py
 
 2026-11-24新增23002，见[sbus_uart8/README.md](sbus_uart8/README.md)。原23001配置保留；23002与其共用板级/通信能力，接收机改为UART8的独立SBUS。
 
-23003 UART7 SBUS + UART8 MAVLink 115200独立配套见 [sbus_uart7/README.md](sbus_uart7/README.md)，原23001及23002保持。
+23003已退役，当前使用23002 UART7 SBUS + UART8 MAVLink57600。
 
 ## SAGE 23002 接线默认更新（2026-12-02，取代此前23002接线说明）
 
@@ -310,3 +310,8 @@ python3 Tools/tests/test_sage_params.py
 - 23002仍由config/sbus_uart8/vehicle.json维护，目录名及工具--profile uart8仅为兼容历史标识，不再表示当前接收机接UART8。完整900→906项：SBUS103→300、MAV_1_CONFIG0→103，新添6项数传设置，其余898项保持。采用历史烧后回读加用户明确接线变更，新版实机回读待核验。
 - rc.sage_sbus由23002机架加载；新增rc.sage_tel8_23002在公共通信默认之后、rc.serial之前仅23002加载，均set-default。空参数机架仍0；已保存值优先，不清FRAM、不自动切机架、不刷bootloader。UART1/QGC与UART6/DDS921600及本地UTC同步保持。
 - 旧23002若已保存新端口和数传57600，只刷主固件后核对；仍为旧值则导入本版完整配套或定向修改上述参数，保存重启。完整导入会写72项RC端点与IMU槽位优先级，单机测量校准排除；硬件/安装未变且校准有效时不必重校准。23001/23003不导此配套。3mode仅同步本规则，不移植实现。
+
+## SAGE 23003退役与sage-flash入口（2026-12-02）
+
+- 用户明确不再保留23003配套；删除其机架、生成清单、接收机/数传启动钩子及工具入口。当前仅维护23001和23002，23002的906项参数及UART7 SBUS/UART8 MAVLink57600保持，UART1 QGC和UART6 DDS保持921600。旧23003飞机不能直接按普通升级刷此固件，须先完成23002配套迁移并核对，不能自动改ID或清校准。
+- 公开交付仓库为https://github.com/channgan/sage-flash，本地入口统一sage-flash；每次交付更新独立仓库和small-tools对应子模块指针。固定烧录命令只替换实际文件夹名；原模板正文保持。历史文本中23003为已废弃阶段记录，不表示当前支持。

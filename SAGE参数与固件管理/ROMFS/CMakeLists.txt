@@ -201,8 +201,6 @@ list(APPEND OPTIONAL_BOARD_RC
 
 if(PX4_BOARD STREQUAL "apt_sage")
 	list(APPEND OPTIONAL_BOARD_RC rc.sage_sbus)
-	list(APPEND OPTIONAL_BOARD_RC rc.sage_sbus7)
-	list(APPEND OPTIONAL_BOARD_RC rc.sage_tel8)
 	list(APPEND OPTIONAL_BOARD_RC rc.sage_tel8_23002)
 endif()
 

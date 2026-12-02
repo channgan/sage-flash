@@ -14,3 +14,9 @@ __pycache__/
 *.px4
 *.param
 *.params
+
+# Current reviewed delivery; raw exports and sessions remain ignored.
+!/apt_sage_default.px4
+!/参数/
+!/参数/SAGE_defaults.param
+!/参数/SAGE_defaults.params

@@ -35,3 +35,13 @@ param set-default UXRCE_DDS_RX_TO -1
 param set-default UXRCE_DDS_SYNCC 1
 param set-default UXRCE_DDS_SYNCT 1
 param set-default UXRCE_DDS_TX_TO 3
+
+# Dedicated telemetry wiring; keep other airframes on the shared policy.
+if param compare SYS_AUTOSTART 23003
+then
+	. ${R}etc/init.d/rc.sage_tel8
+fi
+if param compare SYS_AUTOSTART 23002
+then
+	. ${R}etc/init.d/rc.sage_tel8_23002
+fi

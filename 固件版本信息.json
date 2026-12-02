@@ -1,0 +1,55 @@
+{
+  "机型": "原型机SBUS固件与参数",
+  "机架ID": 23002,
+  "board_id": 1010,
+  "构建提交": "facf2974e2a56ae50777566e0b85bd7fbf4335ba",
+  "源码分支": "cy-sage-1.17",
+  "固件版本": "SAGE-20261202-125234-gfacf2974e2",
+  "构建时间": "2026-12-02 12:52:34 UTC+08:00",
+  "改动摘要": "23002:SBUS-U7; MAV-U8-57600; SyncLocalUTC; Ref10s; SYNCC-once",
+  "交付时间": "2026-12-02T12:54:09.061855+08:00",
+  "固件沿用": false,
+  "参数沿用": false,
+  "上一版路径": "/mnt/c/Users/68311/Desktop/飞控固件与参数/原型机SBUS固件与参数/1202-1230",
+  "参数数量": 906,
+  "验证": {
+    "parameter_tests": 71,
+    "px4_bin_hex_equal": true,
+    "linked_parameter_table_checked": true,
+    "linked_ROMFS_checked": true,
+    "defaults_0_23001_23002_23003_checked": true,
+    "saved_parameters_take_precedence": true,
+    "definitions": 1396,
+    "changed": {
+      "MAV_1_CONFIG": {
+        "previous": 0,
+        "current": 103
+      },
+      "RC_SBUS_PRT_CFG": {
+        "previous": 103,
+        "current": 300
+      }
+    },
+    "added": {
+      "MAV_1_MODE": 0,
+      "MAV_1_RATE": 0,
+      "MAV_1_FLOW_CTRL": 0,
+      "MAV_1_FORWARD": 0,
+      "MAV_1_RADIO_CTL": 1,
+      "SER_TEL3_BAUD": 57600
+    },
+    "unchanged": 898,
+    "hardware": "not tested"
+  },
+  "文件": {
+    "apt_sage_default.bin": "7b97bf810fb806b446db392f3ea043a8a18e372b8c010a1e41a893b7c284c3aa",
+    "apt_sage_default.px4": "f1e5632abbe1de3b47dc0554729c18ab326abe2033ae46eb6380f569b5ac9458",
+    "apt_sage_default.hex": "2d4c81d06548189b7dd676276afc45a8e1c23b4ba94fdd8149ec79988a700aef"
+  },
+  "参数文件": {
+    "参数/SAGE_defaults.params": "9f64bf6aa51abff9916efaa6489d1f79685ecda8e1826cc24030a3da0fd25e4f",
+    "参数/SAGE_defaults.param": "f0238eb72a2f7ac2ae4d22c27df3bc0d263dfd39d407674bef347690b53e0ab3"
+  },
+  "烧录命令SHA256": "3075d3204f3a635e5edcebe65a969d8684184fc8efb831643edc9be9379522a0",
+  "参数维护快照来源": "apx cy-sage-1.17 facf2974e2; 本次未更新flight-config仓库"
+}

@@ -1,0 +1,73 @@
+﻿SAGE 应用固件烧录
+
+固件：apt_sage_default.px4
+Windows 需已安装 Python 3（含 py 启动器和 pip）；以下依赖安装步骤首次使用时执行。
+默认由脚本请求进入 bootloader。飞控须未解锁，当前接口能与应用通信，串口未被其他程序占用。
+
+一、NX USB
+
+1. Windows PowerShell：复制文件并登录 NX。
+   cd "C:\Users\68311\Desktop\上位机烧录集合\Sage-Firmware-Upload"
+   ssh nvidia@192.168.31.253 "mkdir -p ~/Sage-Firmware-Upload"
+   scp .\px_uploader.py .\apt_sage_default.px4 nvidia@192.168.31.253:~/Sage-Firmware-Upload/
+   ssh nvidia@192.168.31.253
+
+2. NX：进入目录，首次使用安装依赖，再确认飞控端口。
+   cd ~/Sage-Firmware-Upload
+   python3 -m venv .venv
+   .venv/bin/python -m pip install pyserial
+   若创建虚拟环境提示缺少 venv，先执行 sudo apt install python3-venv，再重试。
+   ls -l /dev/ttyACM* /dev/serial/by-id/* 2>/dev/null
+
+3. 烧录，/dev/ttyACM0 换为实际端口。
+
+=======================================================================
+   .venv/bin/python px_uploader.py --port /dev/ttyACM0 ./apt_sage_default.px4
+=======================================================================
+
+二、Windows UART1
+
+在 PowerShell 执行：
+   cd "C:\Users\68311\Desktop\上位机烧录集合\Sage-Firmware-Upload"
+   py -3 -m pip install pyserial
+
+=======================================================================================
+   py -3 .\px_uploader.py --serial --port COM16 --baud-bootloader 115200 --baud-flightstack 921600 .\apt_sage_default.px4
+
+py -3 .\px_uploader.py --serial --port COM15 --baud-flightstack 921600,57600 --baud-bootloader 115200 .\apt_sage_default.px4
+=======================================================================================
+
+COM16 换为实际端口；921600 换为应用在该串口的实际波特率。
+UART1（PB6/PB7）bootloader 波特率为 115200；双监听旧 USART6（PG14/PG9）为 57600。
+自动重启要求应用在所接串口运行 MAVLink 或 NSH。
+
+三、自动重启失败时
+
+1. 按 Ctrl+C 停止等待中的上传器，在 QGC MAVLink 控制台执行：
+
+=============
+   reboot -b
+=============
+
+2. 释放 QGC 占用的烧录端口。NX USB 重新查端口，设备号可能变化：
+   ls -l /dev/ttyACM* /dev/serial/by-id/* 2>/dev/null
+
+3. 在烧录目录执行对应命令，端口按实际填写：
+   NX USB：
+
+=====================================================================================
+   .venv/bin/python px_uploader.py --no-reboot --port /dev/ttyACM0 ./apt_sage_default.px4
+=====================================================================================
+
+   Windows UART1：
+
+=====================================================================================
+   py -3 .\px_uploader.py --no-reboot --serial --port COM16 --baud-bootloader 115200 .\apt_sage_default.px4
+=====================================================================================
+
+已停留在 bootloader 时，直接确认端口并执行第 3 步。
+
+
+更换固件
+
+替换命令中的 .px4 文件名；NX 需重新复制文件。以上命令只烧录应用 .px4，不用于 bootloader .bin。

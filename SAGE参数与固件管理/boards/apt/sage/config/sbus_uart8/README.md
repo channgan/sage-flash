@@ -1,0 +1,53 @@
+# SAGE 23002：UART7 SBUS、UART8 MAVLink 57600
+
+## SAGE 23002 接线默认更新（2026-12-02，取代此前23002接线说明）
+
+- 用户最终确认23002固化UART7 PF6 SBUS（RC_SBUS_PRT_CFG=300、CRSF/RCInput端口=0），UART8 PE0/PE1 MAVLink Normal 57600（MAV_1_CONFIG=103、MODE/RATE/FLOW_CTRL/FORWARD=0、RADIO_CTL=1、SER_TEL3_BAUD=57600）。不是关闭MAVLink；23001与23003保持原配置，23003仍115200。
+- 23002仍由config/sbus_uart8/vehicle.json维护，目录名及工具--profile uart8仅为兼容历史标识，不再表示当前接收机接UART8。完整900→906项：SBUS103→300、MAV_1_CONFIG0→103，新添6项数传设置，其余898项保持。采用历史烧后回读加用户明确接线变更，新版实机回读待核验。
+- rc.sage_sbus由23002机架加载；新增rc.sage_tel8_23002在公共通信默认之后、rc.serial之前仅23002加载，均set-default。空参数机架仍0；已保存值优先，不清FRAM、不自动切机架、不刷bootloader。UART1/QGC与UART6/DDS921600及本地UTC同步保持。
+- 旧23002若已保存新端口和数传57600，只刷主固件后核对；仍为旧值则导入本版完整配套或定向修改上述参数，保存重启。完整导入会写72项RC端点与IMU槽位优先级，单机测量校准排除；硬件/安装未变且校准有效时不必重校准。23001/23003不导此配套。3mode仅同步本规则，不移植实现。
+
+以下为首次建立23002的历史记录，不作为当前接线指引。
+
+# SAGE 原型机 SBUS / UART8，23002
+
+2026-11-24 根据用户 `原型机sbus.params` 建立独立机型。原 23001/CRSF 清单和默认脚本保持不变，两机型共用 apt_sage_default 主固件及 Board ID 1010。不是更换 bootloader。
+
+## 来源与迁移
+
+原回传为 fefbe084bf 固件的主飞控1021项。现有901项维护范围中，900项在本次回传出现；移出已经关闭且未报告的 RC_CRSF_TEL_EN。回传其余121项属于单机校准/身份/运行状态或既有审查排除项，不机械追加。保留72项RC端点例外，按本次SBUS回传更新；导入会写入这些端点，不能承诺保留另行校准的遥控行程。
+
+完整维护900项，其中898项与回传相同，只有两项主动迁移：
+
+| 参数 | 回传 | 本配套 |
+| --- | --- | --- |
+| SYS_AUTOSTART | 23001 | 23002 |
+| RC_SBUS_PRT_CFG | 300（UART7） | 103（TELEM3 / UART8） |
+
+TELEM3是串口配置系统的逻辑标签：此板对应 /dev/ttyS6、UART8 RX PE0/TX PE1，SBUS只接RX并共地。不是UART3；原EXT2/UART3雷达授时、TELEM1/UART1及TELEM2/UART6不变。独立sbus_rc设置100000/8E2和反相，SER_TEL3_BAUD通用默认不控制SBUS速率，不补进900项。用户已通过手工启动确认UART8能解码18通道、约100Hz；新固件持久启动、断联失控及飞行效果尚待实机验证。
+
+## 分层与生成
+
+vehicle.json为唯一数值源，Tools/sage_sbus_profile.py复用sage_params.py的校准排除、元数据校验、序列化和回读比较。
+
+- 共享板级4项与通信32项沿用23001；新工具拒绝通过23002改写这些公共策略。
+- 23002独立机架生成81项几何/控制/滤波等默认，与本回传一致。
+- 接收机接线放独立 rc.sage_sbus：RC_CRSF_PRT_CFG=0、RC_PORT_CONFIG=0、RC_SBUS_PRT_CFG=103，由23002脚本加载，再经rc.serial启动驱动。
+- 其余业务参数、通道映射及72项端点在完整外部配套；均按回传保留。COM_RC_IN_MODE=5不改。
+- 所有新增启动命令为set-default，不清FRAM、不自动选机架、不触发重置。旧保存值仍优先，仅刷固件或仅改机架号不能代替完整参数迁移。
+
+在仓库根目录：
+
+```sh
+python3 Tools/sage_sbus_profile.py check --metadata build/apt_sage_default/parameters.xml
+python3 Tools/sage_sbus_profile.py audit-readback --metadata build/apt_sage_default/parameters.xml --readback /path/to/readback.params
+python3 Tools/sage_sbus_profile.py export --metadata build/apt_sage_default/apt_sage_default.px4 --readback /path/to/readback.params --output /path/to/output
+```
+
+write命令仅更新23002机架与rc.sage_sbus，不写23001/共享板级脚本。审计允许清单记录的上述两项迁移，任何其他回读值变化或缺项需先复审，不能静默导出。
+
+## 烧录后
+
+备份实机→刷入含23002和UART8映射的主固件→导入此组合完整900项→保存→重启回读。应看到 SYS_AUTOSTART=23002、RC_SBUS_PRT_CFG=103、另外两接收驱动端口0；sbus_rc status设备为/dev/ttyS6且found。
+
+核对通道：横滚1、俯仰2、油门3、偏航4，模式6、急停7、解锁10；按实际拨杆测试方向、行程、油门最低与失控保护。传感器硬件/安装未变且校准有效则保留，不因换SBUS一律重校准IMU。原回传完整备份不提交源码。

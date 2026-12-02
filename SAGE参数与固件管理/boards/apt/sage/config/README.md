@@ -1,6 +1,6 @@
 # SAGE 参数分层与交付
 
-当前机型使用项目机架 ID `23001`，构建目标为 `apt_sage_default`，只在
+原 CRSF 机型使用项目机架 ID `23001`，构建目标为 `apt_sage_default`，只在
 `cy-sage-1.17` 分支维护。`vehicle.json` 是本机型受管理参数的数值来源。
 板级脚本、机架脚本和桌面参数从它生成，不分别手改。
 
@@ -51,7 +51,7 @@ Bootloader UART1=115200、UART6=57600与此无关，不重编或更换bootloader
 | --- | --- |
 | ADS1115、INA226 | 板载 `board_adc`、电池测量基准 40 / 27.54448 |
 | SMBus、BATMON 智能电池驱动 | 当前板载 ADC 电源测量链路 |
-| Lightware I²C/串口、LL40LS、TFmini、ULanding、VL53L0X、VL53L1X | SAGE 自定义雷达/相机同步 `sync.c`，TIM4/EXT2 与 DDS 时间映射 |
+| Lightware I²C/串口、LL40LS、TFmini、ULanding、VL53L0X、VL53L1X | SAGE 自定义雷达/相机同步 `sync.c`，TIM4/EXT2 与本地 UTC 映射 |
 | IRLOCK | 当前控制、导航和定位配套；不恢复先前已移除的 landing_target_estimator |
 | Navigator ADS-B 交通告警及四个 `NAV_TRAFF_*` | MAVLink 标准 ADS-B 消息处理与其他导航功能 |
 
@@ -92,7 +92,7 @@ Navigator四个交通参数成员也按原功能编译开关裁剪，SAGE再从�
 旧机不需为删项重复导入或重新校准，首次迁移使用本版899项配套并重启核对。
 
 雷达/相机同步是boards/apt/sage/src/sync.c自定义驱动，不是ULanding测距驱动；
-保留其TIM4/EXT2接口、DDS时间映射、FFT、DShot、CRSF及板载ADC电源测量。
+保留其TIM4/EXT2接口、本地UTC映射、FFT、DShot、CRSF及板载ADC电源测量。
 ADS1115是外接I2C ADC，INA226是外接I2C电压/电流/功率测量芯片；当前电源测量
 不需要这两者，用户追加确认关闭，两者均不再编入。板载board_adc及电池系数保留。
 以后重新编入本次删除的功能，须复审完整参数配套与参数表排除条件。
@@ -101,11 +101,24 @@ ADS1115是外接I2C ADC，INA226是外接I2C电压/电流/功率测量芯片；�
 
 - 2026-10-29 用户提供 `Documents/QGroundControl/Parameters/SAGE_defaults.params`
   新回读（文件头固件 ad6cd79d95），并明确要求将 `UXRCE_DDS_SYNCC=1` 同步至维护版。
-  因此当前通信配套为 `SYNCT=1`、`SYNCC=1`：前者提供 DDS 与雷达同步所需的时间
-  映射，后者额外用 Agent 时间设置系统日历时钟。雷达同步本身不依赖 SYNCC。
+  因此当前通信配套为 `SYNCT=1`、`SYNCC=1`。当时 `SYNCT` 提供 DDS 与雷达同步
+  所需的时间映射，`SYNCC` 额外用 Agent 时间设置系统日历时钟；2026-11-23 起
+  PPS/GPRMC 已改用本地 UTC，二者不再是硬件授时前提（见下条）。
   仅通信配套改值，不改模块通用默认或板级/机架脚本，沿用原固件；实机已为1无需
   重复导入，以后使用新配套。该次回读1013项，新913项全部匹配，其余100项按
   单机/共享参数规则留在实机，不自动补齐公共维护。需要 Agent 时钟正确。
+- 2026-11-23 按用户要求解除同步与 DDS 的耦合：PPS/GPRMC 改用飞控本地
+  `CLOCK_REALTIME`，`UXRCE_DDS_SYNCT`/`SYNCC` 不再作为硬件授时的前提。
+  维护参数值不变，DDS 只影响 ROS 话题时间。冷启动须保证本地 UTC 有效
+  （RTC 保电、GNSS、QGC `SYSTEM_TIME`、`system_time set` 或一次性种子）；
+  无有效 UTC 时不输出 PPS/GPRMC。详见 `../SYNC.md`。
+- 按用户要求保留 `UXRCE_DDS_SYNCC=1`，但改为**一次性**本地时钟种子：
+  首次时间同步收敛只尝试一次 `clock_settime`；本地时钟已有效且偏差小于
+  5 秒时不覆盖，并结束种子；之后 Agent 断开/重连不再设置，只有重启
+  `uxrce_dds_client` 模块才重新获得一次机会。维护源
+  `vehicle.json`/`rc.board_mavlink` 为 1；仓库内
+  `firmware/sage.params`、`SAGE_defaults.params` 是旧导出（SYNCC=0），
+  不要用它们覆盖当前维护值，完整交付参数应从当前固件重新生成。
 - 电压分压比 `27.54448` 是已维护的实物修正基准，电流系数 `40` 是当前供电
   硬件基准；不能据此声称每块板测量误差都相同。改供电器件时评估新的硬件配置。
 - 同步驱动代码固定占用 EXT2 `/dev/ttyS2`，为 MID-360 的 GPRMC 配置 9600 8N1，
@@ -284,3 +297,16 @@ python3 Tools/tests/test_sage_params.py
 ## 2026-11-01 工作队列栈
 
 2026-11-01用户确认将SAGE的nav_and_controllers与rate_ctrl工作队列栈分别由2240/3150增至6500字节，配置预算增加7610字节，实际分配含对齐开销。900项完整配套、优先级、频率、FRAM校准、独立CRSF、DDS与雷达/相机同步及原裁剪保持不变。需刷入新主固件，原正确23001配套无需为栈修改重导或校准；CPU和实际栈水位待实机验证。
+
+## 独立 SBUS 原型机
+
+2026-11-24新增23002，见[sbus_uart8/README.md](sbus_uart8/README.md)。原23001配置保留；23002与其共用板级/通信能力，接收机改为UART8的独立SBUS。
+
+23003 UART7 SBUS + UART8 MAVLink 115200独立配套见 [sbus_uart7/README.md](sbus_uart7/README.md)，原23001及23002保持。
+
+## SAGE 23002 接线默认更新（2026-12-02，取代此前23002接线说明）
+
+- 用户最终确认23002固化UART7 PF6 SBUS（RC_SBUS_PRT_CFG=300、CRSF/RCInput端口=0），UART8 PE0/PE1 MAVLink Normal 57600（MAV_1_CONFIG=103、MODE/RATE/FLOW_CTRL/FORWARD=0、RADIO_CTL=1、SER_TEL3_BAUD=57600）。不是关闭MAVLink；23001与23003保持原配置，23003仍115200。
+- 23002仍由config/sbus_uart8/vehicle.json维护，目录名及工具--profile uart8仅为兼容历史标识，不再表示当前接收机接UART8。完整900→906项：SBUS103→300、MAV_1_CONFIG0→103，新添6项数传设置，其余898项保持。采用历史烧后回读加用户明确接线变更，新版实机回读待核验。
+- rc.sage_sbus由23002机架加载；新增rc.sage_tel8_23002在公共通信默认之后、rc.serial之前仅23002加载，均set-default。空参数机架仍0；已保存值优先，不清FRAM、不自动切机架、不刷bootloader。UART1/QGC与UART6/DDS921600及本地UTC同步保持。
+- 旧23002若已保存新端口和数传57600，只刷主固件后核对；仍为旧值则导入本版完整配套或定向修改上述参数，保存重启。完整导入会写72项RC端点与IMU槽位优先级，单机测量校准排除；硬件/安装未变且校准有效时不必重校准。23001/23003不导此配套。3mode仅同步本规则，不移植实现。

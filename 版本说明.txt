@@ -1,0 +1,17 @@
+本版仅对应23002：UART7 SBUS、UART8 MAVLink57600。
+备份当前实机。烧录主固件，不清FRAM、不更新bootloader、不额外机架Apply。
+已保存值优先：当前已经是下列设置则只刷固件、重启核对；旧配置可通过UART1/QGC定向修改并保存重启，或确认其余业务值适合后导入本目录完整906项配套。
+SYS_AUTOSTART=23002
+RC_SBUS_PRT_CFG=300
+RC_CRSF_PRT_CFG=0
+RC_PORT_CONFIG=0
+MAV_1_CONFIG=103
+MAV_1_MODE=0
+MAV_1_RATE=0
+MAV_1_FLOW_CTRL=0
+MAV_1_FORWARD=0
+MAV_1_RADIO_CTL=1
+SER_TEL3_BAUD=57600
+新机仍需选择23002并导入完整配套；空参数机架没有自动改为23002。
+UART7=/dev/ttyS5；sbus_rc status应为found。UART8=/dev/ttyS6，mavlink status应出现57600实例。独立SBUS自行设定100000/8E2，不使用57600。UART1 QGC仍921600。
+有效传感器校准且硬件/安装未变时无需重校准。完整导入会写72项遥控端点及IMU槽位优先级，需先核对本机是否适合；不会带入单机传感器测量偏移。不要导入旧23002 UART8 SBUS配套，不把23003的115200配套混用。

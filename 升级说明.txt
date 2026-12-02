@@ -1,5 +1,9 @@
-当前仅维护23001和23002，23003已退役。
-23001/23002已有正确设置的飞机：备份后只刷主固件，保存值优先；重启、重新连接QGC并回读。无硬件/安装变化且校准有效时不必重校准。
-23002：UART7独立SBUS，UART8/TEL3 MAVLink57600（MAV_1），UART1/TEL1 QGC921600（MAV_0），UART6/TEL2 DDS921600。23001沿用自身CRSF配套。不要混导两个配套。
-若原机仍为23003，不可按普通升级直接刷本版；须先核对并迁移到23002完整配套，再保存重启，检查通道、端口和校准状态。新固件不自动更换旧机架ID、不清FRAM、不更新bootloader。
-完整配套保留72项RC端点及IMU槽位优先级；导入前核对单机适配，不以本版配套覆盖未回传的单机调整。首次迁移或旧端口值不符时才更新相应参数。
+23002参数更新：双向DShot和EDT改为启用。已有支持BDShot/EDT的当前固件无需仅为本次重刷。
+若只需要此次变化，在QGC将DSHOT_BIDIR_EN和DSHOT_BIDIR_EDT都设为启用，保存并重启；或审阅后导入本目录完整906项参数。
+NSH等效操作：
+param set DSHOT_BIDIR_EN 1
+param set DSHOT_BIDIR_EDT 1
+param save
+reboot
+保持PWM_MAIN_TIM0=-4（DShot300）、IMU_GYRO_DNF_EN=2（仅FFT）。UART1 QGC921600、UART6 DDS921600、UART7 SBUS、UART8 MAVLink57600不变。
+重启回读核对两个开关，并检查实际电调RPM及EDT数据。参数开启不保证电调支持扩展遥测；硬件/安装未变且校准有效无需重新校准。完整配套会写既有RC端点与IMU优先级，需确认本机适配。

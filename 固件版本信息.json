@@ -7,26 +7,47 @@
   "固件版本": "SAGE-20261202-163922-gb235ee611e",
   "构建时间": "2026-12-02 16:39:22 UTC+08:00",
   "改动摘要": "Retire23003; Keep23002:SBUS-U7,MAV-U8-57600; SyncLocalUTC",
-  "交付时间": "2026-12-02T16:40:29.997800+08:00",
-  "固件沿用": false,
-  "参数沿用": true,
-  "上一版路径": "/mnt/c/Users/68311/Desktop/飞控固件与参数/原型机SBUS固件与参数/1202-1254",
+  "交付时间": "2026-12-02T17:18:17.092940+08:00",
+  "固件沿用": true,
+  "参数沿用": false,
+  "上一版路径": "/mnt/c/Users/68311/Desktop/飞控固件与参数/原型机SBUS固件与参数/1202-1640",
   "参数数量": 906,
   "验证": {
-    "parameter_tests": 71,
-    "metadata_count": 1396,
-    "linked_parameter_table_checked": true,
-    "ROMFS_23003_absent": true,
-    "px4_bin_hex_equal": true,
-    "23001_23002_parameters_unchanged": true,
-    "QGC_UART1_DDS_UART6_unchanged": true,
-    "hardware_tested": false
+    "参数测试": 71,
+    "完整参数数量": 906,
+    "仅两项主动变化": true,
+    "实机EDT验证": false
   },
   "文件": {
+    "升级说明.txt": "03c270578a7c0671f80c87415e05655466c9b29d35544d74c21bcbf65a178f85",
+    ".gitignore": "e5da9a1a3518b7c0d18bce48dc2a6eef0afe54a684adcbea61060f768d8dbff1",
+    "版本说明.txt": "03c270578a7c0671f80c87415e05655466c9b29d35544d74c21bcbf65a178f85",
     "apt_sage_default.bin": "5ec3d49b93d5df24cd731af457a7e487aa4054d08069b931218be0e9b7fbdbf7",
+    "AGENTS.md": "9a171c946e7ab15c64cf0007cf8bcbc8cdda1767e30f2184816a77ca587700d3",
     "apt_sage_default.px4": "8e3d93e2a6fffb942f0bbba63d495953c4054885d15ba549b3c1f9b90004cc92",
-    "apt_sage_default.hex": "f2679594e915d39300b2de4db83bdc228b7b2cb4b135d167e5e940cba66a5e48"
+    ".gitattributes": "d55f6c4a263b3df29bbb83e9aad320b0498ab218daf53d892d8e0ac77e6756ca",
+    "sage_upgrade.py": "686f62166acf607bbfab43198e595a7b7fe837b9eb9c8958e3bf905e5fa80431",
+    "烧录命令.txt": "715319469fb861b7059dce4fd43a8d16f5005b371be44a33c6f8e26b061d552e",
+    "px_uploader.py": "d0867119e3254c9ee5d98bf022b3de3d91a7d7ab551303bd857099c8d57875d5",
+    "README.md": "12780d9557e1679750059fe49380f112fa5c26a7de38c1a1db82978ad0d0ec0a",
+    "改动与修复备忘.txt": "3b7c07c4acbc8f1c9dd5cb167ad82cfc56098ac80024231df36f0c5c46b54f10",
+    "apt_sage_default.hex": "f2679594e915d39300b2de4db83bdc228b7b2cb4b135d167e5e940cba66a5e48",
+    "requirements.txt": "9b7c0fc2e2790f3b76b4a86bad86ab3706fa80d969856d97e1978e43f877a4c7",
+    "参数/SAGE_defaults.params": "f6d7bfcaa96efbdf100cd29d824842a9636b67f3a3607de3a7958a462329a25d",
+    "参数/SAGE_defaults.param": "ab2b6f4033f22a3f18bf9839c78e8dc2124a11e96f0d5decfe306a45d63cfb8d"
   },
+  "参数维护提交": "6e4776c5c58098d6c6df3f87ad4eedcf2f530cae",
+  "本次参数变化": {
+    "DSHOT_BIDIR_EN": {
+      "旧": 0,
+      "新": 1
+    },
+    "DSHOT_BIDIR_EDT": {
+      "旧": 0,
+      "新": 1
+    }
+  },
+  "参数来源": "1202-1705.params（facf2974e2）906项匹配，随后用户明确开启双向DShot与EDT",
   "烧录命令SHA256": "715319469fb861b7059dce4fd43a8d16f5005b371be44a33c6f8e26b061d552e",
   "公开仓库": "https://github.com/channgan/sage-flash"
 }

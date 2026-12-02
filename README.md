@@ -6,8 +6,8 @@
 ## 获取与更新
 
 ```sh
-git clone https://github.com/channgan/sage-firmware-upload.git
-cd sage-firmware-upload
+git clone https://github.com/channgan/sage-flash.git
+cd sage-flash
 ```
 
 以后在仓库目录运行：
@@ -20,7 +20,7 @@ git pull --ff-only
 
 ## 烧录
 
-- [烧录命令.txt](烧录命令.txt)：用户固定命令，只允许按实际目录调整文件夹名。Windows绝对目录、NX地址与COM/USB端口示例应按实际操作位置核对。NX经SSH登录后先`cd ~/sage-firmware-upload`，再运行文件中的NX命令。
+- [烧录命令.txt](烧录命令.txt)：用户固定命令，只允许按实际目录调整文件夹名。Windows绝对目录、NX地址与COM/USB端口示例应按实际操作位置核对。NX经SSH登录后先`cd ~/sage-flash`，再运行文件中的NX命令。
 - 根目录`apt_sage_default.px4`为最新已交付主固件，`px_uploader.py`为上传器。BIN/HEX为同次构建镜像，不是bootloader。
 - [版本说明.txt](版本说明.txt)：本版升级、参数迁移与连接说明。
 - [参数/](参数/)：23002完整906项双格式维护参数。

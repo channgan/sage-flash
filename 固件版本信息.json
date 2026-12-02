@@ -50,6 +50,6 @@
     "参数/SAGE_defaults.params": "9f64bf6aa51abff9916efaa6489d1f79685ecda8e1826cc24030a3da0fd25e4f",
     "参数/SAGE_defaults.param": "f0238eb72a2f7ac2ae4d22c27df3bc0d263dfd39d407674bef347690b53e0ab3"
   },
-  "烧录命令SHA256": "3075d3204f3a635e5edcebe65a969d8684184fc8efb831643edc9be9379522a0",
+  "烧录命令SHA256": "715319469fb861b7059dce4fd43a8d16f5005b371be44a33c6f8e26b061d552e",
   "参数维护快照来源": "apx cy-sage-1.17 facf2974e2; 本次未更新flight-config仓库"
 }

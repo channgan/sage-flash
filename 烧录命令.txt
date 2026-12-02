@@ -8,9 +8,9 @@ Windows 需已安装 Python 3（含 py 启动器和 pip）；以下依赖安装�
 
 1. Windows PowerShell：复制文件并登录 NX。
 #换为实际目录
-   cd "C:\Users\68311\Desktop\上位机烧录集合\sage-firmware-upload"
-   ssh nvidia@192.168.31.253 "mkdir -p ~/sage-firmware-upload"
-   scp .\px_uploader.py .\apt_sage_default.px4 nvidia@192.168.31.253:~/sage-firmware-upload/
+   cd "C:\Users\68311\Desktop\上位机烧录集合\sage-flash"
+   ssh nvidia@192.168.31.253 "mkdir -p ~/sage-flash"
+   scp .\px_uploader.py .\apt_sage_default.px4 nvidia@192.168.31.253:~/sage-flash/
    ssh nvidia@192.168.31.253
 
 2. NX：进入目录，首次使用安装依赖，再确认飞控端口。
@@ -30,7 +30,7 @@ Windows 需已安装 Python 3（含 py 启动器和 pip）；以下依赖安装�
 
 在 PowerShell 执行：
 #换为实际目录
-   cd "C:\Users\68311\Desktop\上位机烧录集合\sage-firmware-upload"
+   cd "C:\Users\68311\Desktop\上位机烧录集合\sage-flash"
    
    py -3 -m pip install pyserial
 

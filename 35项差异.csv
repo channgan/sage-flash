@@ -1,0 +1,36 @@
+﻿参数,旧维护,确认回传与新维护,旧固件默认,新固件默认,默认来源,本次处理
+BAT1_CAPACITY,-1.0,8000.0,-1.0,-1.0,module definition,只更新完整外部参数
+BAT1_N_CELLS,6,8,6,8,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+BAT1_V_EMPTY,3.299999952316284,3.0,3.299999952316284,3.0,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+CAL_ACC0_PRIO,75,50,-1,-1,module definition,只更新完整外部参数
+CAL_ACC1_PRIO,1,50,-1,-1,module definition,只更新完整外部参数
+CAL_GYRO0_PRIO,75,100,-1,-1,module definition,只更新完整外部参数
+EKF2_EV_CTRL,3,11,0,0,module definition,只更新完整外部参数
+IMU_DGYRO_CUTOFF,40.0,50.0,40.0,50.0,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+IMU_GYRO_CUTOFF,80.0,100.0,80.0,100.0,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+MC_PITCHRATE_D,0.003000000026077032,0.001613888773135841,0.003000000026077032,0.001613888773135841,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+MC_PITCHRATE_I,0.20000000298023224,0.10000000149011612,0.20000000298023224,0.10000000149011612,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+MC_PITCHRATE_K,0.44999998807907104,0.33263885974884033,0.44999998807907104,0.33263885974884033,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+MC_ROLLRATE_D,0.003000000026077032,0.001963888993486762,0.003000000026077032,0.001963888993486762,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+MC_ROLLRATE_I,0.15000000596046448,0.10000000149011612,0.15000000596046448,0.10000000149011612,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+MC_ROLLRATE_K,0.44999998807907104,0.3479166626930237,0.44999998807907104,0.3479166626930237,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+MC_YAWRATE_I,0.10000000149011612,0.03999999910593033,0.10000000149011612,0.03999999910593033,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+MC_YAW_P,2.799999952316284,4.988888740539551,2.799999952316284,4.988888740539551,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数
+MPC_POS_MODE,4,0,4,4,module definition,只更新完整外部参数
+MPC_XY_VEL_D_ACC,0.20000000298023224,0.1979166716337204,0.20000000298023224,0.20000000298023224,module definition,只更新完整外部参数
+MPC_XY_VEL_I_ACC,0.4000000059604645,0.20000000298023224,0.4000000059604645,0.4000000059604645,module definition,只更新完整外部参数
+MPC_XY_VEL_P_ACC,1.7999999523162842,3.003472089767456,1.7999999523162842,1.7999999523162842,module definition,只更新完整外部参数
+MPC_Z_VEL_D_ACC,0.0,0.20000000298023224,0.0,0.0,module definition,只更新完整外部参数
+MPC_Z_VEL_I_ACC,2.0,0.20000000298023224,2.0,2.0,module definition,只更新完整外部参数
+MPC_Z_VEL_P_ACC,4.0,3.027777671813965,4.0,4.0,module definition,只更新完整外部参数
+RC11_MAX,1949.0,2000.0,2000.0,2000.0,module definition,只更新完整外部参数
+RC11_MIN,1049.0,1000.0,1000.0,1000.0,module definition,只更新完整外部参数
+RC11_TRIM,1499.0,1500.0,1500.0,1500.0,module definition,只更新完整外部参数
+RC7_MAX,1949.0,2000.0,2000.0,2000.0,module definition,只更新完整外部参数
+RC7_MIN,1049.0,1000.0,1000.0,1000.0,module definition,只更新完整外部参数
+RC7_TRIM,1499.0,1500.0,1500.0,1500.0,module definition,只更新完整外部参数
+RC9_MAX,1949.0,2000.0,2000.0,2000.0,module definition,只更新完整外部参数
+RC9_MIN,1049.0,1000.0,1000.0,1000.0,module definition,只更新完整外部参数
+RC9_TRIM,1499.0,1500.0,1500.0,1500.0,module definition,只更新完整外部参数
+RC_MAP_OFFB_SW,0,8,0,0,module definition,只更新完整外部参数
+SDLOG_PROFILE,273,145,273,145,etc/init.d/airframes/23002_cy_sage_quad_x,同步23002机架默认与完整参数

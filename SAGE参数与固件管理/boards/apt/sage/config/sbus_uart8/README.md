@@ -56,3 +56,10 @@ write命令仅更新23002机架与rc.sage_sbus，不写23001/共享板级脚本�
 
 - 1202-1705.params回读1007项，原906项维护值全部一致；随后用户明确要求加入双向DShot和EDT。23002完整配套将DSHOT_BIDIR_EN、DSHOT_BIDIR_EDT由0改1，其余904项保持，数量仍906。PWM_MAIN_TIM0=-4继续DShot300，IMU_GYRO_DNF_EN=2继续仅FFT，不擅自开启ESC RPM陷波。
 - 本次只更新hardware_profiles.current外部配套，不改固件默认、启动脚本、模板或构建。沿用b235ee611e固件（回读身份为facf2974e2），均已包含相应驱动。用户需将两个开关设为启用，保存重启后回读；无需仅为本次重刷或重校准。真实RPM/EDT字段仍需实机确认，参数启用不等于电调已返回扩展数据。23001、UART1/QGC、UART6/DDS和数传配置保持。
+
+## SAGE 23002 日志初始参数新基准（2026-12-08）
+
+- 用户明确确认log_171_2026-12-7-19-12-44.ulg的initial参数快照作为23002新基准。回传1009项，906项完整维护中35项更新、871项保持；103项单机校准/身份/状态及既有排除项不补入公共配套。不将initial冒充日志末尾参数或新固件实飞验证。
+- 采用8S/8000mAh、单节空电3.0V；更新姿态/速度控制、50/100Hz低通、外部视觉航向融合、位置模式Direct velocity、三个IMU槽位优先级、RC7/9/11端点及Offboard通道8、日志组合145。SDLOG_PROFILE只改变日志话题，不能据此声称启用避障；保持双向DShot/EDT开启和仅FFT动态陷波。
+- 13项原有机架默认同步清单生成：BAT1_N_CELLS、BAT1_V_EMPTY、IMU_DGYRO_CUTOFF、IMU_GYRO_CUTOFF、MC_PITCHRATE_D/I/K、MC_ROLLRATE_D/I/K、MC_YAWRATE_I、MC_YAW_P、SDLOG_PROFILE。其余22项仍在外部完整配套，传感器测量偏移/比例不写入。全部set-default，旧保存值优先，UART1/QGC、UART6/DDS、SBUS和数传保持；23001独立保留。
+- 更新默认需构建新主固件。要完整迁移需导入本版906项并保存重启回读；若实机已经等于此快照，先核对，不机械重导。RC端点与IMU槽位优先级按既有SAGE例外写入，需核对设备槽位；硬件/安装未变且校准有效不需因本次重校准。

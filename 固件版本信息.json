@@ -7,51 +7,89 @@
   "固件版本": "SAGE-20261208-175328-g22f8272482",
   "构建时间": "2026-12-08 17:53:28 UTC+08:00",
   "改动摘要": "23002:8S,Tune,Log145; DDS actuator_armed; COM_EXT_ODOM_ACT; SyncLocalUTC",
-  "交付时间": "2026-12-08T19:17:22.783822+08:00",
+  "交付时间": "2026-12-08T19:24:47.667647+08:00",
   "固件沿用": true,
   "参数沿用": false,
-  "上一版路径": "/mnt/c/Users/68311/Desktop/飞控固件与参数/原型机SBUS固件与参数/1208-1754",
+  "上一版路径": "/mnt/c/Users/68311/Desktop/飞控固件与参数/原型机SBUS固件与参数/1208-1917",
   "参数数量": 906,
   "参数来源": {
     "filename": "sbus原型机1208回读.params",
     "sha256": "71cc949f840f2071f229763bce2835c8bbdfe9f95020a9f1edb43d135a402446",
     "firmware_git_revision": "22f8272482",
     "count": 1010,
-    "migration": {},
+    "migration": {
+      "MPC_VEL_MANUAL": {
+        "maintained": 2.0,
+        "reported": 10.0
+      },
+      "MPC_XY_CRUISE": {
+        "maintained": 2.0,
+        "reported": 5.0
+      },
+      "MPC_XY_VEL_MAX": {
+        "maintained": 2.0,
+        "reported": 12.0
+      }
+    },
     "reviewed_additions": {},
-    "validation": "Post-flash QGC readback; user confirmed keeping acceleration-based MPC_POS_MODE=4. All 906 maintained values match."
+    "validation": "Post-flash QGC readback plus user-requested horizontal speed cap of 2 m/s; 903 unchanged, 3 intentional changes. Vertical settings and MPC_POS_MODE=4 retained; new limits await aircraft readback."
   },
   "验证": {
     "维护参数": 906,
-    "匹配回读": 906,
+    "匹配原回读": 903,
+    "主动参数变化": 3,
     "缺失": 0,
-    "差异": 0,
-    "固件默认为4": true,
-    "固件镜像沿用": true
+    "双格式一致": true,
+    "启动脚本保持": true,
+    "固件镜像沿用": true,
+    "相关测试通过": 46,
+    "新实机回读": "待用户验证"
   },
   "文件": {
-    "升级说明.txt": "240d2f253b6d031a4624a7f8674f6d87a925a452adc9255e2c61de37f84f3985",
-    "版本说明.txt": "240d2f253b6d031a4624a7f8674f6d87a925a452adc9255e2c61de37f84f3985",
+    "升级说明.txt": "a8d887eca1db8dbb26d10cd4d6b01624c74c8a24f6bc7df316d3b25600f5fab6",
+    "版本说明.txt": "a8d887eca1db8dbb26d10cd4d6b01624c74c8a24f6bc7df316d3b25600f5fab6",
     "apt_sage_default.bin": "b2494a1e881e9fe7a0dd0e2de739924049fed4c8fdff715e4b095d03fed1b451",
     "AGENTS.md": "9a171c946e7ab15c64cf0007cf8bcbc8cdda1767e30f2184816a77ca587700d3",
     "apt_sage_default.px4": "2599163b3202dea1b1ed9fb8f56990e13bca368033eb632586addf07837231d0",
     "sage_upgrade.py": "686f62166acf607bbfab43198e595a7b7fe837b9eb9c8958e3bf905e5fa80431",
     "烧录命令.txt": "715319469fb861b7059dce4fd43a8d16f5005b371be44a33c6f8e26b061d552e",
     "px_uploader.py": "d0867119e3254c9ee5d98bf022b3de3d91a7d7ab551303bd857099c8d57875d5",
-    "README.md": "da70e4ab510f73d34479087501092bc264d84e3b82bfec93eaaacc546462bbbf",
-    "改动与修复备忘.txt": "fbef301ff85fe78c26718e5857eafba2235ddcfdde032a48b388891c73cc97a6",
+    "README.md": "5a460005fc8bc4c360e0e145268d47e97dbc1d4026b293d9703cfe40be9d1cdf",
+    "改动与修复备忘.txt": "ae1fbbf9564927b6a96efe5e1f44cb373f754385e0c8dda11280b951d46e3321",
     "apt_sage_default.hex": "9976aa7682821ccfaa0219b347a0fc02c14e104010f36f0f286d7f1eef9059fe",
     "requirements.txt": "9b7c0fc2e2790f3b76b4a86bad86ab3706fa80d969856d97e1978e43f877a4c7",
-    "参数/SAGE_defaults.params": "42bb95289713ade31c66e077eca9e663cc0e83dbae052cbb67af5dc588f2e89f",
-    "参数/SAGE_defaults.param": "94774448fca480a6b8abf2abe5946d65e4fb22e8071f2c2df51b0838eb12ca99",
+    "参数/SAGE_defaults.params": "ab3e2cac34114c2094b36096aec163ff4a265effcf2bb3917955b8ff54315b5f",
+    "参数/SAGE_defaults.param": "19a586d8246da63a1adb1fa0d1830d3da3619186ef397285dba277ecc0fcd973",
     "历史记录/1208-1754参数对比/35项差异.txt": "e942454c3f60f479a7c74007a807f14c3396666c8bd7639a714cbfd692a97e15",
     "历史记录/1208-1754参数对比/35项差异.csv": "73ba7f27411110965ada9be1a2597be93d2711e7d2cbc04dcb4164d320ae599e"
   },
-  "参数维护提交": "91ca4efaeced17416167c05b4c464260d7f96e0e",
+  "参数维护提交": "8f89a0d73aa4058a138919ea6c01a08bbb8a709d",
   "本次参数变化": {
-    "MPC_POS_MODE": {
-      "旧": 0,
-      "新": 4
+    "MPC_VEL_MANUAL": {
+      "旧": 10.0,
+      "新": 2.0
+    },
+    "MPC_XY_CRUISE": {
+      "旧": 5.0,
+      "新": 2.0
+    },
+    "MPC_XY_VEL_MAX": {
+      "旧": 12.0,
+      "新": 2.0
+    }
+  },
+  "固件默认值与外部配套": {
+    "MPC_VEL_MANUAL": {
+      "固件默认": "10.",
+      "外部配套": 2.0
+    },
+    "MPC_XY_CRUISE": {
+      "固件默认": "5.",
+      "外部配套": 2.0
+    },
+    "MPC_XY_VEL_MAX": {
+      "固件默认": "12.",
+      "外部配套": 2.0
     }
   }
 }

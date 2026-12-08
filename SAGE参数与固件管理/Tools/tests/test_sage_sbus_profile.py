@@ -20,6 +20,9 @@ class SbusProfileTests(unittest.TestCase):
         self.meta = {n: {'type': 'INT32' if isinstance(v, int) else 'FLOAT',
                          'min': None, 'max': None, 'values': [], 'bits': []}
                      for n, v in self.values.items()}
+        # Match target metadata for the explicitly reviewed 2 m/s profile.
+        for name in ('MPC_VEL_MANUAL', 'MPC_XY_CRUISE'):
+            self.meta[name]['min'] = '3'
 
     def test_wrong_receiver_port_or_airframe_rejected(self):
         for name, value in [('RC_CRSF_PRT_CFG', 300), ('RC_PORT_CONFIG', 300), ('RC_SBUS_PRT_CFG', 103)]:

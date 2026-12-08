@@ -481,19 +481,19 @@
     "MPC_USE_HTE": 1,
     "MPC_VELD_LP": 5.0,
     "MPC_VEL_LP": 0.0,
-    "MPC_VEL_MANUAL": 10.0,
+    "MPC_VEL_MANUAL": 2.0,
     "MPC_VEL_MAN_BACK": -1.0,
     "MPC_VEL_MAN_SIDE": -1.0,
     "MPC_VEL_NF_BW": 5.0,
     "MPC_VEL_NF_FRQ": 0.0,
-    "MPC_XY_CRUISE": 5.0,
+    "MPC_XY_CRUISE": 2.0,
     "MPC_XY_ERR_MAX": 2.0,
     "MPC_XY_P": 0.949999988079071,
     "MPC_XY_TRAJ_P": 0.5,
     "MPC_XY_VEL_ALL": -10.0,
     "MPC_XY_VEL_D_ACC": 0.1979166716337204,
     "MPC_XY_VEL_I_ACC": 0.20000000298023224,
-    "MPC_XY_VEL_MAX": 12.0,
+    "MPC_XY_VEL_MAX": 2.0,
     "MPC_XY_VEL_P_ACC": 3.003472089767456,
     "MPC_YAWRAUTO_ACC": 20.0,
     "MPC_YAWRAUTO_MAX": 60.0,
@@ -1047,7 +1047,16 @@
     "SDLOG_PROFILE",
     "SENS_BOARD_ROT"
   ],
-  "validation_exceptions": {},
+  "validation_exceptions": {
+    "MPC_VEL_MANUAL": {
+      "value": 2.0,
+      "reason": "User explicitly requested 23002 horizontal speeds of 2 m/s on 2026-12-08. Target metadata min is 3, but MulticopterPositionControl::parameters_update clamps this parameter to MPC_XY_VEL_MAX (2) without a 3 m/s runtime floor; the native MPC_XY_VEL_ALL path also writes values below 3. Reviewed exception is only for this exact value, not a global validation bypass."
+    },
+    "MPC_XY_CRUISE": {
+      "value": 2.0,
+      "reason": "User explicitly requested 23002 horizontal speeds of 2 m/s on 2026-12-08. Target metadata min is 3, but MulticopterPositionControl::parameters_update clamps this parameter to MPC_XY_VEL_MAX (2) without a 3 m/s runtime floor; the native MPC_XY_VEL_ALL path also writes values below 3. Reviewed exception is only for this exact value, not a global validation bypass."
+    }
+  },
   "scope_exclusions": [
     {
       "id": "other_allocator_geometry",
@@ -1913,9 +1922,22 @@
     "sha256": "71cc949f840f2071f229763bce2835c8bbdfe9f95020a9f1edb43d135a402446",
     "firmware_git_revision": "22f8272482",
     "count": 1010,
-    "migration": {},
+    "migration": {
+      "MPC_VEL_MANUAL": {
+        "maintained": 2.0,
+        "reported": 10.0
+      },
+      "MPC_XY_CRUISE": {
+        "maintained": 2.0,
+        "reported": 5.0
+      },
+      "MPC_XY_VEL_MAX": {
+        "maintained": 2.0,
+        "reported": 12.0
+      }
+    },
     "reviewed_additions": {},
-    "validation": "Post-flash QGC readback; user confirmed keeping acceleration-based MPC_POS_MODE=4. All 906 maintained values match."
+    "validation": "Post-flash QGC readback plus user-requested horizontal speed cap of 2 m/s; 903 unchanged, 3 intentional changes. Vertical settings and MPC_POS_MODE=4 retained; new limits await aircraft readback."
   },
   "telemetry_defaults": [
     "MAV_1_CONFIG",

@@ -63,3 +63,8 @@ write命令仅更新23002机架与rc.sage_sbus，不写23001/共享板级脚本�
 - 采用8S/8000mAh、单节空电3.0V；更新姿态/速度控制、50/100Hz低通、外部视觉航向融合、位置模式Direct velocity、三个IMU槽位优先级、RC7/9/11端点及Offboard通道8、日志组合145。SDLOG_PROFILE只改变日志话题，不能据此声称启用避障；保持双向DShot/EDT开启和仅FFT动态陷波。
 - 13项原有机架默认同步清单生成：BAT1_N_CELLS、BAT1_V_EMPTY、IMU_DGYRO_CUTOFF、IMU_GYRO_CUTOFF、MC_PITCHRATE_D/I/K、MC_ROLLRATE_D/I/K、MC_YAWRATE_I、MC_YAW_P、SDLOG_PROFILE。其余22项仍在外部完整配套，传感器测量偏移/比例不写入。全部set-default，旧保存值优先，UART1/QGC、UART6/DDS、SBUS和数传保持；23001独立保留。
 - 更新默认需构建新主固件。要完整迁移需导入本版906项并保存重启回读；若实机已经等于此快照，先核对，不机械重导。RC端点与IMU槽位优先级按既有SAGE例外写入，需核对设备槽位；硬件/安装未变且校准有效不需因本次重校准。
+
+## SAGE 23002 保留加速度位置模式（2026-12-08）
+
+- 用户烧后回读sbus原型机1208回读.params（22f8272482）共1010项，明确保留MPC_POS_MODE=4（Acceleration based）。维护值由0改4，其余905项不变，完整906项全部与该回读一致。该确认取代此前initial快照的Direct velocity选择。
+- 只更新完整外部参数，实际固件默认已经为4；启动脚本、模板、固件和连接不变，沿用22f8272482，不重编译。当前实机已为4，无需为此次重导、重刷或重校准。LND_FLIGHT_T_HI/LO等单机状态仍不纳入公共配套；COM_EXT_ODOM_ACT仍按固件已有默认，未新增到完整文件。

@@ -468,7 +468,7 @@
     "MPC_MAN_TILT_MAX": 35.0,
     "MPC_MAN_Y_MAX": 150.0,
     "MPC_MAN_Y_TAU": 0.07999999821186066,
-    "MPC_POS_MODE": 0,
+    "MPC_POS_MODE": 4,
     "MPC_THR_CURVE": 0,
     "MPC_THR_HOVER": 0.5,
     "MPC_THR_MAX": 1.0,
@@ -1909,14 +1909,13 @@
     "RC_SBUS_PRT_CFG"
   ],
   "source_readback": {
-    "filename": "parameters-1f8b77fd3ff988aa8f48-initial.params",
-    "sha256": "a43c5f911f37b8a6023ffd33e967786b9c4de94897eb796c928501edc66a741a",
-    "source_log": "log_171_2026-12-7-19-12-44.ulg",
-    "snapshot": "initial",
-    "count": 1009,
+    "filename": "sbus原型机1208回读.params",
+    "sha256": "71cc949f840f2071f229763bce2835c8bbdfe9f95020a9f1edb43d135a402446",
+    "firmware_git_revision": "22f8272482",
+    "count": 1010,
     "migration": {},
     "reviewed_additions": {},
-    "validation": "User explicitly confirmed this initial ULog snapshot as the 23002 maintenance baseline on 2026-12-08; not a final snapshot or new firmware flight validation."
+    "validation": "Post-flash QGC readback; user confirmed keeping acceleration-based MPC_POS_MODE=4. All 906 maintained values match."
   },
   "telemetry_defaults": [
     "MAV_1_CONFIG",

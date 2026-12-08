@@ -7,55 +7,51 @@
   "固件版本": "SAGE-20261208-175328-g22f8272482",
   "构建时间": "2026-12-08 17:53:28 UTC+08:00",
   "改动摘要": "23002:8S,Tune,Log145; DDS actuator_armed; COM_EXT_ODOM_ACT; SyncLocalUTC",
-  "交付时间": "2026-12-08T17:54:40.224445+08:00",
-  "固件沿用": false,
+  "交付时间": "2026-12-08T19:17:22.783822+08:00",
+  "固件沿用": true,
   "参数沿用": false,
-  "上一版路径": "/mnt/c/Users/68311/Desktop/飞控固件与参数/原型机SBUS固件与参数/1208-1119",
+  "上一版路径": "/mnt/c/Users/68311/Desktop/飞控固件与参数/原型机SBUS固件与参数/1208-1754",
   "参数数量": 906,
   "参数来源": {
-    "filename": "parameters-1f8b77fd3ff988aa8f48-initial.params",
-    "sha256": "a43c5f911f37b8a6023ffd33e967786b9c4de94897eb796c928501edc66a741a",
-    "source_log": "log_171_2026-12-7-19-12-44.ulg",
-    "snapshot": "initial",
-    "count": 1009,
+    "filename": "sbus原型机1208回读.params",
+    "sha256": "71cc949f840f2071f229763bce2835c8bbdfe9f95020a9f1edb43d135a402446",
+    "firmware_git_revision": "22f8272482",
+    "count": 1010,
     "migration": {},
     "reviewed_additions": {},
-    "validation": "User explicitly confirmed this initial ULog snapshot as the 23002 maintenance baseline on 2026-12-08; not a final snapshot or new firmware flight validation."
+    "validation": "Post-flash QGC readback; user confirmed keeping acceleration-based MPC_POS_MODE=4. All 906 maintained values match."
   },
   "验证": {
-    "parameter_tests": 71,
-    "metadata_count": 1397,
-    "linked_parameter_table_checked": true,
-    "px4_bin_hex_equal": true,
-    "linked_ROMFS_checked": true,
-    "maintenance_parameters": 906,
-    "changed": 35,
-    "matched_readback": 906,
-    "airframe_defaults_updated": 13,
-    "external_only_updated": 22,
-    "saved_values_preserved": true,
-    "imported_values_match": true,
-    "23001_and_connections_unchanged": true,
-    "hardware_tested": false
+    "维护参数": 906,
+    "匹配回读": 906,
+    "缺失": 0,
+    "差异": 0,
+    "固件默认为4": true,
+    "固件镜像沿用": true
   },
   "文件": {
-    "升级说明.txt": "fbfc981f32f15ba17c573402b6816995a35df9e3acd0991b61a32a7225e5508e",
-    "35项差异.txt": "e942454c3f60f479a7c74007a807f14c3396666c8bd7639a714cbfd692a97e15",
-    "版本说明.txt": "fbfc981f32f15ba17c573402b6816995a35df9e3acd0991b61a32a7225e5508e",
+    "升级说明.txt": "240d2f253b6d031a4624a7f8674f6d87a925a452adc9255e2c61de37f84f3985",
+    "版本说明.txt": "240d2f253b6d031a4624a7f8674f6d87a925a452adc9255e2c61de37f84f3985",
     "apt_sage_default.bin": "b2494a1e881e9fe7a0dd0e2de739924049fed4c8fdff715e4b095d03fed1b451",
     "AGENTS.md": "9a171c946e7ab15c64cf0007cf8bcbc8cdda1767e30f2184816a77ca587700d3",
     "apt_sage_default.px4": "2599163b3202dea1b1ed9fb8f56990e13bca368033eb632586addf07837231d0",
     "sage_upgrade.py": "686f62166acf607bbfab43198e595a7b7fe837b9eb9c8958e3bf905e5fa80431",
     "烧录命令.txt": "715319469fb861b7059dce4fd43a8d16f5005b371be44a33c6f8e26b061d552e",
     "px_uploader.py": "d0867119e3254c9ee5d98bf022b3de3d91a7d7ab551303bd857099c8d57875d5",
-    "README.md": "49a0a042d4da446b3a1e73b0e3f24075998b219b9d21faf81227c6d28eea3cf1",
-    "改动与修复备忘.txt": "e092bdbddf690c12eaca592da15e5a3df5f283ed085f68a156c39238a4d5706d",
+    "README.md": "da70e4ab510f73d34479087501092bc264d84e3b82bfec93eaaacc546462bbbf",
+    "改动与修复备忘.txt": "fbef301ff85fe78c26718e5857eafba2235ddcfdde032a48b388891c73cc97a6",
     "apt_sage_default.hex": "9976aa7682821ccfaa0219b347a0fc02c14e104010f36f0f286d7f1eef9059fe",
     "requirements.txt": "9b7c0fc2e2790f3b76b4a86bad86ab3706fa80d969856d97e1978e43f877a4c7",
-    "35项差异.csv": "73ba7f27411110965ada9be1a2597be93d2711e7d2cbc04dcb4164d320ae599e",
-    "参数/SAGE_defaults.params": "8bc722972da7877b94aecc18f502a3804e661d2a229f052ce82188b49edffae2",
-    "参数/SAGE_defaults.param": "75e272d44dc9ea9aa7f8c2e1c516baff1588f8c69a9baeabb96a1dd06953bdd3"
+    "参数/SAGE_defaults.params": "42bb95289713ade31c66e077eca9e663cc0e83dbae052cbb67af5dc588f2e89f",
+    "参数/SAGE_defaults.param": "94774448fca480a6b8abf2abe5946d65e4fb22e8071f2c2df51b0838eb12ca99",
+    "历史记录/1208-1754参数对比/35项差异.txt": "e942454c3f60f479a7c74007a807f14c3396666c8bd7639a714cbfd692a97e15",
+    "历史记录/1208-1754参数对比/35项差异.csv": "73ba7f27411110965ada9be1a2597be93d2711e7d2cbc04dcb4164d320ae599e"
   },
-  "烧录命令SHA256": "715319469fb861b7059dce4fd43a8d16f5005b371be44a33c6f8e26b061d552e",
-  "公开仓库": "https://github.com/channgan/sage-flash"
+  "参数维护提交": "91ca4efaeced17416167c05b4c464260d7f96e0e",
+  "本次参数变化": {
+    "MPC_POS_MODE": {
+      "旧": 0,
+      "新": 4
+    }
+  }
 }

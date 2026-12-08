@@ -1,9 +1,17 @@
-23002参数更新：双向DShot和EDT改为启用。已有支持BDShot/EDT的当前固件无需仅为本次重刷。
-若只需要此次变化，在QGC将DSHOT_BIDIR_EN和DSHOT_BIDIR_EDT都设为启用，保存并重启；或审阅后导入本目录完整906项参数。
-NSH等效操作：
-param set DSHOT_BIDIR_EN 1
-param set DSHOT_BIDIR_EDT 1
-param save
-reboot
-保持PWM_MAIN_TIM0=-4（DShot300）、IMU_GYRO_DNF_EN=2（仅FFT）。UART1 QGC921600、UART6 DDS921600、UART7 SBUS、UART8 MAVLink57600不变。
-重启回读核对两个开关，并检查实际电调RPM及EDT数据。参数开启不保证电调支持扩展遥测；硬件/安装未变且校准有效无需重新校准。完整配套会写既有RC端点与IMU优先级，需确认本机适配。
+SAGE-20261208-104155-gfab4e4f20f  ·  SAGE 外部里程计失效保护
+源码分支 cy-sage-1.17，构建提交 fab4e4f20f0821ab6aa9b3b9d058ad9221903bff，Board ID 1010。
+
+本版由上位机在里程计 quality 中上报已确认的故障，PX4 原生 Commander 根据 COM_EXT_ODOM_ACT 配置处理。适用于依赖外部水平定位的多旋翼模式。已有健康的独立水平援助接管时，飞控可继续定点。
+
+COM_EXT_ODOM_ACT
+0  关闭专用保护动作（固件默认）；常规估计器保护继续工作。
+1  仅告警。
+2  有有效手动输入时降级至定高；无手动输入时请求受控下降。
+3  请求受控下降（DESCEND，无水平位置控制）。
+
+上位机正常时发正的质量值，确认故障后持续发 -1；0 表示质量未知。-1 在 EKF2_EV_QMIN 为 0 时也会被排除。质量阈值大于 0 时，正常帧必须满足该阈值。
+保护触发后，持续故障期间飞手可主动选自稳。恢复正质量后，飞手可在估计条件满足时重新选择定点。
+
+固件升级与参数
+使用本包 apt_sage_default.px4 按烧录命令.txt 升级主固件；重启后在 QGC 读回并按用途选择 COM_EXT_ODOM_ACT。既有 23002 管理参数 906 项沿用原配套，包含已启用的双向 DShot 和 EDT。23001 按本机参数管理。本次完整参数表不替用户选择里程计保护动作。
+已做多旋翼 SIH 闭环故障注入，覆盖定高、受控下降、无手动输入、健康 GNSS、仅告警、关闭、恢复与飞手主动选模。未做实机上位机联调或实飞。

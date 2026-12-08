@@ -1,3 +1,6 @@
+SAGE-20261208-104155-gfab4e4f20f
+新增 COM_EXT_ODOM_ACT 和外部里程计显式失效检查。Commander 统一仲裁告警、定高接管或受控下降。EKF2 始终排除明确标记 -1 的观测。飞手可在故障持续时选自稳接管。
+
 一、所作改动
 23002完整维护参数将双向DShot与EDT两个开关启用（DSHOT_BIDIR_EN=1、DSHOT_BIDIR_EDT=1）。数量仍906，其余904项不变。保持DShot300、仅FFT动态陷波、SBUS和全部通信配置。
 二、修复问题

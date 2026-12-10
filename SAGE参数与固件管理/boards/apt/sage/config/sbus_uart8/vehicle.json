@@ -752,7 +752,8 @@
       "UAVCAN_SV_MIN7": 0,
       "UAVCAN_SV_MIN8": 0,
       "UAVCAN_SV_REV": 0,
-      "UXRCE_DDS_CFG": 102
+      "UXRCE_DDS_CFG": 102,
+      "SAGE_SYNC_EN": 0
     }
   },
   "ros_profiles": {
@@ -1918,26 +1919,18 @@
     "RC_SBUS_PRT_CFG"
   ],
   "source_readback": {
-    "filename": "sbus原型机1208回读.params",
-    "sha256": "71cc949f840f2071f229763bce2835c8bbdfe9f95020a9f1edb43d135a402446",
+    "filename": "SAGE_defaults12081926.params",
+    "sha256": "982fe6ea61c40c9e9e502cae8fc79ffb2967700ce0aeaa0ea9d494873c5e23f0",
     "firmware_git_revision": "22f8272482",
     "count": 1010,
-    "migration": {
-      "MPC_VEL_MANUAL": {
-        "maintained": 2.0,
-        "reported": 10.0
-      },
-      "MPC_XY_CRUISE": {
-        "maintained": 2.0,
-        "reported": 5.0
-      },
-      "MPC_XY_VEL_MAX": {
-        "maintained": 2.0,
-        "reported": 12.0
+    "migration": {},
+    "reviewed_additions": {
+      "SAGE_SYNC_EN": {
+        "value": 0,
+        "reason": "User requested all hardware sync disabled by default; new firmware parameter, save and reboot to change."
       }
     },
-    "reviewed_additions": {},
-    "validation": "Post-flash QGC readback plus user-requested horizontal speed cap of 2 m/s; 903 unchanged, 3 intentional changes. Vertical settings and MPC_POS_MODE=4 retained; new limits await aircraft readback."
+    "validation": "906 existing values match 12081926 readback; add SAGE_SYNC_EN=0 by explicit request. New firmware awaits readback."
   },
   "telemetry_defaults": [
     "MAV_1_CONFIG",

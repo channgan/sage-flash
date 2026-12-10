@@ -1,11 +1,7 @@
-本版23002只更新三项水平速度参数到2 m/s，垂直参数不变；加速度位置模式、UART1/QGC、UART6/DDS、SBUS和数传、双向DShot/EDT保持。
-不需要重刷固件或重新校准；沿用SAGE-20261208-175328-g22f8272482。固件裸默认仍为10/5/12，仅烧录不会自动得到2 m/s。
-可导入参数目录的906项完整配套，或对现有正确23002配套在未解锁时执行以下NSH命令：
-param set MPC_XY_VEL_MAX 2
-param set MPC_VEL_MANUAL 2
-param set MPC_XY_CRUISE 2
-param save
-reboot
-重启后回读确认三个值为2，MPC_POS_MODE=4、MPC_Z_VEL_MAX_UP=3、MPC_Z_VEL_MAX_DN=1.5。
-MPC_XY_VEL_ALL保持原负值（不启用联动）。QGC元数据对MPC_VEL_MANUAL和MPC_XY_CRUISE标注min=3，单项编辑可能提示越界；当前固件控制器支持总上限2并将这两项约束到2，可用上述NSH命令设置。此例外仅针对这两个参数的值2。
-完整导入仍会写入既有72项RC端点和IMU槽位优先级；传感器测量校准与飞行计时排除。参数文件更新不代表实机已经更新；需保存重启回读。速度设定上限不保证风扰或瞬态下实测速率绝不超限，也不约束绕过速度控制的姿态/加速度指令。
+SAGE硬同步总开关版本：SAGE_SYNC_EN默认Disabled（0）。GPRMC、雷达PPS、相机触发全部关闭；DDS及QGC连接不变。
+开启全部硬同步：将SAGE_SYNC_EN设为Enabled（1），保存并重启。关闭：设为Disabled（0），保存并重启。改变参数不在本次运行中立刻生效。
+NSH开启：param set SAGE_SYNC_EN 1；param save；reboot（逐条执行）。关闭把1改0。
+重启后system_time status查看：关闭时task=0、requested=0、outputs=0；开启后还需有效本地UTC才输出，原10Hz相机、1Hz PPS与9600波特GPRMC不变。
+当前已正确使用23002/水平2m/s的飞机，只升级主固件并检查新参数为0即可，无需重导整套参数或重新校准。原906项完整参数不变，新增开关后907项。此前已保存新开关为1的飞机须主动设0，不能靠重刷覆盖保存值。
+如需完整配套，使用本目录907项；保留原72项RC端点和IMU优先级例外，单机传感器测量校准不导入。UART1/QGC921600、UART6/DDS921600、UART7 SBUS、UART8数传57600、BDShot/EDT保持。
+已完成主机同步驱动/ASan/UBSan（禁用环境不支持的LeakSanitizer）、参数测试、目标编译和PX4/BIN/HEX一致性及实际链接参数表核对；尚未实机验证波形。Bootloader不变，不清FRAM。

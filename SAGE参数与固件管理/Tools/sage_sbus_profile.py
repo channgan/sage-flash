@@ -37,7 +37,7 @@ def validate(manifest, metadata):
             if values.get(name) != expected:
                 raise sage.ConfigError(f'{name} must be {expected} for UART8 telemetry')
         for name, entry in manifest['source_readback'].get('reviewed_additions', {}).items():
-            if (name not in TELEMETRY_VALUES or entry.get('value') != values[name]
+            if (name not in {*TELEMETRY_VALUES, 'SAGE_SYNC_EN'} or entry.get('value') != values[name]
                     or not isinstance(entry.get('reason'), str) or not entry['reason'].strip()):
                 raise sage.ConfigError(f'invalid reviewed addition: {name}')
     for name, expected in {**RECEIVER_VALUES, 'RC_SBUS_PRT_CFG': port}.items():

@@ -179,7 +179,7 @@
     "COM_HOME_EN": 1,
     "COM_HOME_IN_AIR": 0,
     "COM_IMB_PROP_ACT": 0,
-    "COM_KILL_DISARM": 5.0,
+    "COM_KILL_DISARM": 0.0,
     "COM_LKDOWN_TKO": 3.0,
     "COM_LOW_BAT_ACT": 0,
     "COM_MODE_ARM_CHK": 0,
@@ -807,7 +807,7 @@
     "COM_RC_LOSS_T": 0.5,
     "COM_RC_OVERRIDE": 1,
     "COM_RC_STICK_OV": 30.0,
-    "MAN_ARM_GESTURE": 0,
+    "MAN_ARM_GESTURE": 1,
     "MAN_DEADZONE": 0.10000000149011612,
     "RC10_MAX": 1949.0,
     "RC10_MIN": 1049.0,
@@ -889,7 +889,7 @@
     "RC_GEAR_TH": 0.75,
     "RC_KILLSWITCH_TH": 0.75,
     "RC_LOITER_TH": 0.75,
-    "RC_MAP_ARM_SW": 10,
+    "RC_MAP_ARM_SW": 0,
     "RC_MAP_AUX1": 0,
     "RC_MAP_AUX2": 0,
     "RC_MAP_AUX3": 0,
@@ -1923,14 +1923,27 @@
     "sha256": "982fe6ea61c40c9e9e502cae8fc79ffb2967700ce0aeaa0ea9d494873c5e23f0",
     "firmware_git_revision": "22f8272482",
     "count": 1010,
-    "migration": {},
+    "migration": {
+      "COM_KILL_DISARM": {
+        "maintained": 0.0,
+        "reported": 5.0
+      },
+      "MAN_ARM_GESTURE": {
+        "maintained": 1,
+        "reported": 0
+      },
+      "RC_MAP_ARM_SW": {
+        "maintained": 0,
+        "reported": 10
+      }
+    },
     "reviewed_additions": {
       "SAGE_SYNC_EN": {
         "value": 0,
         "reason": "User requested all hardware sync disabled by default; new firmware parameter, save and reboot to change."
       }
     },
-    "validation": "906 existing values match 12081926 readback; add SAGE_SYNC_EN=0 by explicit request. New firmware awaits readback."
+    "validation": "12081926 回读中 903 项相同，3 项按确认要求迁移。沿用已审查的新增 SAGE_SYNC_EN=0。手势解锁和 Kill 立即上锁待拆桨验证。"
   },
   "telemetry_defaults": [
     "MAV_1_CONFIG",

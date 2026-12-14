@@ -1,7 +1,17 @@
-SAGE硬同步总开关版本：SAGE_SYNC_EN默认Disabled（0）。GPRMC、雷达PPS、相机触发全部关闭；DDS及QGC连接不变。
-开启全部硬同步：将SAGE_SYNC_EN设为Enabled（1），保存并重启。关闭：设为Disabled（0），保存并重启。改变参数不在本次运行中立刻生效。
-NSH开启：param set SAGE_SYNC_EN 1；param save；reboot（逐条执行）。关闭把1改0。
-重启后system_time status查看：关闭时task=0、requested=0、outputs=0；开启后还需有效本地UTC才输出，原10Hz相机、1Hz PPS与9600波特GPRMC不变。
-当前已正确使用23002/水平2m/s的飞机，只升级主固件并检查新参数为0即可，无需重导整套参数或重新校准。原906项完整参数不变，新增开关后907项。此前已保存新开关为1的飞机须主动设0，不能靠重刷覆盖保存值。
-如需完整配套，使用本目录907项；保留原72项RC端点和IMU优先级例外，单机传感器测量校准不导入。UART1/QGC921600、UART6/DDS921600、UART7 SBUS、UART8数传57600、BDShot/EDT保持。
-已完成主机同步驱动/ASan/UBSan（禁用环境不支持的LeakSanitizer）、参数测试、目标编译和PX4/BIN/HEX一致性及实际链接参数表核对；尚未实机验证波形。Bootloader不变，不清FRAM。
+23002 · 1214-1125 · 23002 改为手势解锁，Kill 触发后立即上锁
+沿用固件 SAGE-20261210-184058-ge526fe2bf9，构建 e526fe2bf9。本次只更新外部参数。
+参数清单 boards/apt/sage/config/sbus_uart8/vehicle.json
+参数维护提交 68d2952f9075a05004b5fb7cf57c4b3763ce81d0
+上一版 1210-1842。恢复原配套时，原来的 Kill 延时也会恢复。
+
+已装同版固件且其余配置无变化的飞机，可拆桨后只改下列参数。
+先将 RC_MAP_ARM_SW 从 10 设为 0，回读确认后再将 MAN_ARM_GESTURE 从 0 设为 1。若旧映射仍在，飞控可能自动关闭手势。
+保留 CH7 急停、1 秒手势、UART7 SBUS、UART8 数传 57600、UART1 QGC、UART6 DDS、水平上限 2 m/s 和 SAGE_SYNC_EN=0。
+将 COM_KILL_DISARM 从 5 秒设为 0 秒，保存并重启，逐项回读。仅重刷镜像不会写入这次变更。
+更换整套参数前核对机架、接收机、遥控器端点、IMU 优先级和本机差异。23001 不导入本套参数。硬同步实际波形仍待验证。
+
+空中误触 Kill 同样会失去动力。飞控处理 Kill 并上锁后，拨回开关不能自动恢复动力。
+拆桨台架验证时，确认上电保持上锁。确认 CH10 不能解锁，检查摇杆回中与手势动作。检查 Kill 后实际 armed 变为 false，撤销 Kill 后仍上锁，重新上电无自行解锁。
+当前只完成离线核对，未新增开机回中联锁，未确认此前异常解锁的原因。
+
+硬同步默认关闭。SAGE_SYNC_EN=1 时恢复 GPRMC、雷达 PPS 和相机触发，保存重启生效。使用 system_time status 核对任务状态，实际波形需另测。

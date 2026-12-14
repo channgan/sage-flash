@@ -179,7 +179,7 @@
     "COM_HOME_EN": 1,
     "COM_HOME_IN_AIR": 0,
     "COM_IMB_PROP_ACT": 0,
-    "COM_KILL_DISARM": 5.0,
+    "COM_KILL_DISARM": 0.0,
     "COM_LKDOWN_TKO": 3.0,
     "COM_LOW_BAT_ACT": 0,
     "COM_MODE_ARM_CHK": 0,

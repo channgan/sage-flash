@@ -24,6 +24,17 @@ class SbusProfileTests(unittest.TestCase):
         for name in ('MPC_VEL_MANUAL', 'MPC_XY_CRUISE'):
             self.meta[name]['min'] = '3'
 
+    def test_stick_arm_and_immediate_kill(self):
+        expected = {'RC_MAP_ARM_SW': 0, 'MAN_ARM_GESTURE': 1, 'COM_KILL_DISARM': 0}
+        self.assertEqual({k: self.values[k] for k in expected}, expected)
+        self.assertEqual(self.values['RC_MAP_KILL_SW'], 7)
+        self.assertEqual(self.values['COM_RC_ARM_HYST'], 1000)
+        self.assertNotEqual(self.values['MC_AIRMODE'], 2)
+        baseline = sb.sage.profile(sb.sage.read_json(sb.sage.DEFAULT_MANIFEST))
+        self.assertEqual(baseline['COM_KILL_DISARM'], 0)
+        self.assertEqual(baseline['RC_MAP_ARM_SW'], 5)
+        self.assertEqual(baseline['MAN_ARM_GESTURE'], 0)
+
     def test_wrong_receiver_port_or_airframe_rejected(self):
         for name, value in [('RC_CRSF_PRT_CFG', 300), ('RC_PORT_CONFIG', 300), ('RC_SBUS_PRT_CFG', 103)]:
             m = copy.deepcopy(self.m)
